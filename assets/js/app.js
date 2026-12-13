@@ -74,7 +74,6 @@ const pages = {
     main.innerHTML = `
       <section class="hero">
         <div class="wrap">
-          <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="hero__top" data-fade>
             <span class="mono"><span class="red">(001)</span> Portfolio — ${new Date().getFullYear()}</span>
             <span class="mono">${esc(profile.role)}</span>

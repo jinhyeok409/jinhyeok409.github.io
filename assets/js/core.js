@@ -91,7 +91,7 @@ export function renderFooter(profile, { flush = false } = {}) {
 /* Motion: reveal elements when they enter the viewport.                   */
 /* ----------------------------------------------------------------------- */
 
-const REVEAL = "[data-reveal], [data-fade], [data-draw], .index__row, .grid-lines, .line";
+const REVEAL = "[data-reveal], [data-fade], [data-draw], .index__row, .line";
 
 let observer;
 export function initReveal(root = document) {
