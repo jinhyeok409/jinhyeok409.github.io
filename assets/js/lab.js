@@ -36,7 +36,7 @@ const confidence = (s) => {
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·-";
 const rand = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
-function scramble(el, text, { steps = 10, speed = 32 } = {}) {
+function scramble(el, text, { steps = 18, speed = 60 } = {}) {
   if (reduced) { el.textContent = text; return; }
   clearInterval(el._t);
   let frame = 0;
@@ -51,7 +51,7 @@ function scramble(el, text, { steps = 10, speed = 32 } = {}) {
 function flipTile(tile, target, delay) {
   const span = tile.firstElementChild;
   if (reduced || target === " ") { span.textContent = target; return; }
-  const flips = 6 + ((Math.random() * 8) | 0);
+  const flips = 4 + ((Math.random() * 4) | 0);
   setTimeout(() => {
     let n = 0;
     const tick = () => {
@@ -59,7 +59,7 @@ function flipTile(tile, target, delay) {
       void tile.offsetWidth;
       tile.classList.add("tick");
       span.textContent = ++n >= flips ? target : rand();
-      if (n < flips) setTimeout(tick, 55);
+      if (n < flips) setTimeout(tick, 120);
     };
     tick();
   }, delay);
@@ -112,7 +112,7 @@ const pages = {
           <h1 class="bd-title" aria-label="${esc(profile.name.en)}">
             ${[...name].map((c) => `<span class="flap${c === " " ? " space" : ""}${c === "." ? " dot" : ""}" aria-hidden="true"><span>${c === " " ? "" : rand()}</span></span>`).join("")}
           </h1>
-          <div class="bd-sub" data-fade data-delay="900">
+          <div class="bd-sub" data-fade data-delay="2400">
             <p>${esc(profile.tagline.en)}<br><span class="muted" style="font-size:0.45em;letter-spacing:0">${esc(profile.tagline.ko)}</span></p>
             <p class="mono">${profile.status.map((s) => `${esc(s.label)} — ${esc(s.value)}`).join("<br>")}</p>
           </div>
@@ -144,20 +144,20 @@ const pages = {
       ${cta(3)}`;
 
     // Flip the title tiles one after another.
-    main.querySelectorAll(".bd-title .flap").forEach((tile, i) => flipTile(tile, name[i], 120 + i * 70));
+    main.querySelectorAll(".bd-title .flap").forEach((tile, i) => flipTile(tile, name[i], 300 + i * 160));
 
     // Scramble rows when they come into view, and again on hover.
     const rows = [...main.querySelectorAll(".board__row")];
-    const run = (row) => row.querySelectorAll("[data-text]").forEach((el) => scramble(el, el.dataset.text, { steps: 14 }));
+    const run = (row) => row.querySelectorAll("[data-text]").forEach((el) => scramble(el, el.dataset.text, { steps: 20, speed: 65 }));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        setTimeout(() => run(e.target), rows.indexOf(e.target) * 90);
+        setTimeout(() => run(e.target), rows.indexOf(e.target) * 260);
         io.unobserve(e.target);
       });
     }, { threshold: 0.4 });
     rows.forEach((r) => { r.querySelectorAll("[data-text]").forEach((el) => (el.textContent = el.dataset.text.replace(/\S/g, "·"))); io.observe(r); });
-    rows.forEach((r) => r.addEventListener("mouseenter", () => scramble(r.querySelector(".board__dest"), r.querySelector(".board__dest").dataset.text, { steps: 8, speed: 28 })));
+    rows.forEach((r) => r.addEventListener("mouseenter", () => scramble(r.querySelector(".board__dest"), r.querySelector(".board__dest").dataset.text, { steps: 12, speed: 55 })));
 
     const clock = document.getElementById("clock");
     setInterval(() => (clock.textContent = now()), 1000);
@@ -173,7 +173,7 @@ const pages = {
       <section class="vf" id="vf">
         <span class="vf__corner tl"></span><span class="vf__corner tr"></span>
         <span class="vf__corner bl"></span><span class="vf__corner br"></span>
-        <div class="vf__hud tl"><span class="rec">Rec</span> <span id="tc">00:00:00:00</span><br>Portfolio ${new Date().getFullYear()}</div>
+        <div class="vf__hud tl"><span class="rec">Rec</span> <span id="tc">00:00:00</span><br>Portfolio ${new Date().getFullYear()}</div>
         <div class="vf__hud tr">ISO 400 · F2.8 · 1/60<br>${esc(profile.role)}</div>
         <div class="vf__hud bl">X <span id="mx">0000</span> · Y <span id="my">0000</span><br>Pose · OpenCV · MediaPipe</div>
         <div class="vf__hud br"><span id="obj">00</span> objects detected<br><a class="link-u" href="#work">Scroll ↓</a></div>
@@ -235,7 +235,7 @@ const pages = {
     statics.forEach(({ box }, i) => setTimeout(() => {
       box.classList.add("on");
       objCount.textContent = pad(i + 1);
-    }, 700 + i * 450));
+    }, 1200 + i * 1000));
 
     // Focus box follows whatever detectable thing the pointer is over.
     let current = null;
@@ -265,17 +265,94 @@ const pages = {
     vf.addEventListener("pointerleave", () => vf.classList.remove("is-aiming"));
     xh.style.top = "0"; xv.style.left = "0";
 
-    // Running timecode.
+    // Running clock (seconds only, so the HUD stays calm).
     const tc = document.getElementById("tc");
-    const t0 = performance.now();
+    const t0 = Date.now();
     const tick = () => {
-      const ms = performance.now() - t0;
-      const f = Math.floor((ms / 1000) * 24) % 24;
-      const s = Math.floor(ms / 1000);
-      tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
-      requestAnimationFrame(tick);
+      const s = Math.floor((Date.now() - t0) / 1000);
+      tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
     };
-    if (!reduced) tick();
+    tick();
+    setInterval(tick, 1000);
+    return { flushFooter: true };
+  },
+
+  /* D · Holo cards ------------------------------------------------------ */
+  async cards(profile) {
+    const projects = await loadJSON("projects");
+    const short = (s) => s.slice(0, 2).join(" / ");
+
+    main.innerHTML = `
+      <header class="page-head">
+        <div class="wrap">
+          <div class="page-head__meta">
+            <span class="mono"><span class="red">(001)</span> ${esc(profile.name.en)} — Project deck</span>
+            <span class="mono muted">${pad(projects.length)} cards</span>
+          </div>
+          <h1 class="title-xl">${lines("Pick", '<span class="light">a card.</span>')}</h1>
+          <div class="page-head__sub" data-fade>
+            <p>${esc(profile.tagline.en)} — 지금까지 만든 프로젝트를 카드로 모았습니다. 카드 위에 마우스를 올려보세요.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section" id="work" style="padding-top:0">
+        <div class="wrap">
+          <div class="deck">
+            ${projects.map((p, i) => `
+              <a class="hcard" href="project.html?id=${encodeURIComponent(p.id)}" data-rarity="${p.featured ? "holo" : "plain"}"
+                 data-fade data-delay="${(i % 3) * 180}" aria-label="${esc(p.title)} — ${esc(p.summary)}">
+                <div class="hcard__inner">
+                  <div class="hcard__face">
+                    <div class="hcard__top mono"><span class="red">No.${pad(i + 1, 3)}</span><span>${esc(p.type)} · ${esc(p.category)}</span></div>
+                    <div class="hcard__name"><h3>${esc(p.title)}</h3><span class="light">${esc(p.titleKo)}</span></div>
+                    <div class="hcard__art" aria-hidden="true">${p.featured ? "<i></i>" : ""}<span>${esc(p.title[0])}</span></div>
+                    <dl class="hcard__stats mono">
+                      <dt>Stack</dt><dd>${esc(short(p.stack))}</dd>
+                      <dt>Year</dt><dd>${esc(p.year)}</dd>
+                    </dl>
+                    <p class="hcard__flavor">${esc(p.summary)}</p>
+                    <div class="hcard__foot mono"><span>${esc(profile.name.short)}</span><span class="${p.featured ? "rare" : ""}">${p.featured ? "★ Featured" : "◆ Common"}</span></div>
+                  </div>
+                  <div class="hcard__holo"></div>
+                  <div class="hcard__glare"></div>
+                </div>
+              </a>`).join("")}
+          </div>
+        </div>
+      </section>
+
+      ${cta(2)}`;
+
+    if (reduced || !finePointer) return { flushFooter: true };
+
+    const MAX = 14; // degrees
+    main.querySelectorAll(".hcard").forEach((card) => {
+      const inner = card.querySelector(".hcard__inner");
+      let raf = 0, px = 0.5, py = 0.5;
+      const paint = () => {
+        raf = 0;
+        inner.style.setProperty("--ry", `${(px - 0.5) * 2 * MAX}deg`);
+        inner.style.setProperty("--rx", `${(0.5 - py) * 2 * MAX}deg`);
+        inner.style.setProperty("--mx", `${px * 100}%`);
+        inner.style.setProperty("--my", `${py * 100}%`);
+      };
+      card.addEventListener("pointerenter", () => {
+        card.classList.add("is-active");
+        inner.style.setProperty("--o", "1");
+      });
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        if (!raf) raf = requestAnimationFrame(paint);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-active");
+        ["--rx", "--ry"].forEach((v) => inner.style.setProperty(v, "0deg"));
+        inner.style.setProperty("--o", "0");
+      });
+    });
     return { flushFooter: true };
   },
 
