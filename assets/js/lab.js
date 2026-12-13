@@ -6,6 +6,7 @@ import {
   renderHeader, renderFooter, initReveal, initCursor,
 } from "./core.js";
 import { VARIANTS, switcher } from "./lab-switcher.js";
+import { morePages } from "./lab-more.js";
 
 const main = document.getElementById("main");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -477,6 +478,8 @@ const pages = {
     return { flushFooter: true };
   },
 };
+
+Object.assign(pages, morePages({ main, cta, reduced, finePointer }));
 
 /* ----------------------------------------------------------------------- */
 
