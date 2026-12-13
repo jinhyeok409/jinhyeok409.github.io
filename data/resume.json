@@ -1,0 +1,29 @@
+{
+  "education": [
+    {
+      "title": "충북대학교 소프트웨어학과",
+      "sub": "Chungbuk National University · B.S. Software",
+      "period": "[임시] 20XX — 재학 중",
+      "note": "4학년 1학기 수료 후 휴학"
+    }
+  ],
+  "experience": [
+    {
+      "title": "KAIST 행정직 인턴",
+      "sub": "Korea Advanced Institute of Science and Technology",
+      "period": "[임시] 2026 — 현재",
+      "note": "[임시] 소속 부서와 주요 업무를 입력해 주세요."
+    }
+  ],
+  "certifications": [
+    { "title": "정보처리기사", "sub": "Engineer Information Processing · 한국산업인력공단", "period": "[임시] 20XX.XX" },
+    { "title": "SQLD", "sub": "SQL Developer · 한국데이터산업진흥원", "period": "[임시] 20XX.XX" },
+    { "title": "ADsP", "sub": "Advanced Data Analytics Semi-Professional · 한국데이터산업진흥원", "period": "[임시] 20XX.XX" }
+  ],
+  "skills": [
+    { "group": "Language", "items": ["TypeScript", "JavaScript", "Python", "Java", "Dart", "SQL"] },
+    { "group": "Frontend", "items": ["React", "Next.js", "Flutter", "Electron", "TailwindCSS"] },
+    { "group": "Backend / Data", "items": ["Supabase", "PostgreSQL", "Prisma", "Docker"] },
+    { "group": "Vision", "items": ["OpenCV", "MediaPipe"] }
+  ]
+}

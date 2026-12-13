@@ -1,0 +1,119 @@
+[
+  {
+    "id": "gongcheck",
+    "title": "Gongcheck",
+    "titleKo": "공책",
+    "summary": "공기업 취업 준비생을 위한 공고·전형·학습 기록 관리 플랫폼",
+    "year": "2026",
+    "period": "2026.12 — 진행 중",
+    "type": "Personal",
+    "role": "기획 · 설계 · 풀스택 개발",
+    "featured": true,
+    "category": "web",
+    "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/Gongcheck" }],
+    "overview": "공기업 취업 준비생이 채용 공고, 지원 전형, 공부 기록을 한곳에서 관리하고, 인증한 성과에 따라 도트 캐릭터를 성장시키는 웹 플랫폼입니다.",
+    "sections": [
+      { "title": "Problem", "body": ["[임시] 공기업 채용은 기관마다 전형과 일정이 달라 정보를 따로 모으고 관리해야 합니다."] },
+      { "title": "What I did", "body": ["제품 기획, 기능 명세, 기술 설계, 로드맵, 의사결정 기록을 문서로 분리하고 기능 ID로 연결", "Supabase 기반 인증과 데이터 모델, 마이그레이션 설계", "[임시] 화면 구성과 성장 시스템 구현"] },
+      { "title": "Result", "body": ["[임시] 진행 중인 프로젝트입니다. 결과와 지표는 추후 업데이트합니다."] }
+    ]
+  },
+  {
+    "id": "posecorrection",
+    "title": "PoseCorrection",
+    "titleKo": "자세 교정 앱",
+    "summary": "웹캠으로 자세를 분석해 교정 방법을 안내하는 데스크톱 앱",
+    "year": "2025",
+    "period": "2025.01 — 2025.11",
+    "type": "Team",
+    "role": "[임시] 역할 입력 필요",
+    "featured": true,
+    "category": "vision",
+    "stack": ["React", "Electron", "Python", "MediaPipe"],
+    "links": [
+      { "label": "App", "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-front" },
+      { "label": "Server", "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-back" }
+    ],
+    "overview": "웹캠 영상에서 자세를 분석해 교정 방법을 안내하고, 자세 변화 기록을 보여주는 데스크톱 앱입니다.",
+    "sections": [
+      { "title": "Problem", "body": ["[임시] 오래 앉아 일하는 사용자는 자세가 무너지는 순간을 스스로 알아차리기 어렵습니다."] },
+      { "title": "What I did", "body": ["[임시] 담당 역할과 구현 내용을 입력해 주세요."] },
+      { "title": "Result", "body": ["[임시] 결과와 성과를 입력해 주세요."] }
+    ]
+  },
+  {
+    "id": "fall-detection",
+    "title": "Fall Detection",
+    "titleKo": "낙상 감지 시스템",
+    "summary": "실내 영상에서 어깨 높이 변화를 추적해 낙상 징후를 감지",
+    "year": "2025",
+    "period": "2025.03 — 2025.06",
+    "type": "Team",
+    "role": "[임시] 역할 입력 필요",
+    "featured": true,
+    "category": "vision",
+    "stack": ["Python", "OpenCV", "MediaPipe", "Raspberry Pi"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/embed" }],
+    "overview": "OpenCV와 MediaPipe Pose로 사람의 골격을 실시간 추적하고, 어깨선이 급격히 내려가면 낙상으로 판단해 알리는 임베디드 시스템입니다. 손동작으로 스마트 조명을 제어하는 기능도 함께 구현했습니다.",
+    "sections": [
+      { "title": "Problem", "body": ["혼자 지내는 노약자의 낙상은 발견이 늦어지기 쉽습니다. 몸에 기기를 달지 않고 감지하는 방법이 필요했습니다."] },
+      { "title": "What I did", "body": ["MediaPipe Pose로 스켈레톤을 추적하고 어깨선 Y좌표 변화량으로 낙상 판정", "낙상 감지 시 사진을 캡처해 관리자에게 알림 전송", "손동작 인식으로 스마트 전구(Tapo L530) 제어"] },
+      { "title": "Challenge", "body": ["실시간 추적의 정확도와 Raspberry Pi 4 환경에서의 지연 시간을 줄이는 것이 과제였습니다."] }
+    ]
+  },
+  {
+    "id": "taskflow",
+    "title": "Taskflow",
+    "titleKo": "칸반 프로젝트 관리",
+    "summary": "Trello 스타일의 칸반 기반 풀스택 할 일 관리 웹앱",
+    "year": "2026",
+    "period": "2026.02 — 2026.03",
+    "type": "Personal",
+    "role": "풀스택 개발",
+    "featured": false,
+    "category": "web",
+    "stack": ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "React Query"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/Taskflow" }],
+    "overview": "프론트엔드, 백엔드, DB, 인증, 배포까지 직접 구현한 칸반 방식의 프로젝트 관리 웹앱입니다.",
+    "sections": [
+      { "title": "What I did", "body": ["Docker 기반 PostgreSQL 로컬 개발 환경 구성", "Prisma로 User·Board 데이터 모델 설계와 마이그레이션", "REST API(/api/boards)와 React Query 기반 서버 상태 관리"] }
+    ]
+  },
+  {
+    "id": "tripset",
+    "title": "Tripset",
+    "titleKo": "여행 커뮤니티 앱",
+    "summary": "여행 일정을 관리하고 이야기를 나누는 앱의 프런트엔드",
+    "year": "2024",
+    "period": "2024.04 — 2024.06",
+    "type": "Team",
+    "role": "프런트엔드",
+    "featured": false,
+    "category": "app",
+    "stack": ["Flutter", "Dart"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_tripset" }],
+    "overview": "여행 일정 관리와 여행 커뮤니티 기능을 갖춘 모바일 앱의 Flutter 프런트엔드입니다.",
+    "sections": [
+      { "title": "What I did", "body": ["[임시] 담당 화면과 기능을 입력해 주세요."] }
+    ]
+  },
+  {
+    "id": "futsalmate",
+    "title": "Futsal Mate",
+    "titleKo": "풋살 경기 관리",
+    "summary": "경기 일정을 정하고 참가 여부를 투표하는 Java 웹 서비스",
+    "year": "2023",
+    "period": "2023.10 — 2023.12",
+    "type": "Team",
+    "role": "[임시] 역할 입력 필요",
+    "featured": false,
+    "category": "web",
+    "stack": ["Java", "JSP", "HTML/CSS"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_futsalmate" }],
+    "overview": "풋살 경기 일정을 등록하고 참가 여부를 투표로 모으는 웹 서비스입니다.",
+    "sections": [
+      { "title": "What I did", "body": ["[임시] 담당 기능을 입력해 주세요."] }
+    ]
+  }
+]

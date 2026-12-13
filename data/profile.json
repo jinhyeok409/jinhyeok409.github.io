@@ -1,0 +1,58 @@
+{
+  "name": {
+    "en": "Jinhyeok Kim",
+    "ko": "김진혁",
+    "short": "JH.KIM"
+  },
+  "tagline": {
+    "en": "Seeing, building, refining.",
+    "ko": "보고, 만들고, 다듬습니다."
+  },
+  "role": "Software Developer",
+  "summary": "충북대학교 소프트웨어학과에서 컴퓨터 비전과 웹·앱 개발을 공부했습니다. 문제를 구조로 나누어 풀고, 결과물은 사용하는 사람의 눈높이에 맞게 다듬는 일을 좋아합니다.",
+  "statement": "<strong>김진혁</strong>은 <strong>컴퓨터 비전</strong>과 <strong>웹·앱 개발</strong>을 공부한 개발자입니다. 지금은 <strong>KAIST</strong>에서 공공기관의 일하는 방식을 배우고 있습니다.",
+  "status": [
+    {
+      "label": "Education",
+      "value": "CBNU Software · 4th year (on leave)"
+    },
+    {
+      "label": "Now",
+      "value": "KAIST Administrative Intern"
+    },
+    {
+      "label": "Based in",
+      "value": "Daejeon / Cheongju, KR"
+    }
+  ],
+  "about": {
+    "intro": [
+      "[임시 문구] 웹캠으로 사람의 자세를 읽고, 카메라 영상에서 위험 신호를 찾는 프로젝트를 만들며 개발을 배웠습니다. 기술이 실제 사람에게 닿는 순간을 가장 중요하게 생각합니다.",
+      "[임시 문구] 지금은 KAIST에서 행정 인턴으로 일하며 공공기관의 업무가 어떤 흐름과 규칙으로 움직이는지 가까이에서 배우고 있습니다. 개발 역량과 행정 경험을 함께 가진 사람이 되는 것이 목표입니다."
+    ],
+    "strengths": [
+      {
+        "title": "Structure",
+        "ko": "구조화",
+        "desc": "[임시] 요구사항을 기능 단위로 나누고 문서로 정리한 뒤 구현합니다. Gongcheck는 기획·명세·로드맵 문서를 먼저 세웠습니다."
+      },
+      {
+        "title": "Vision",
+        "ko": "보는 기술",
+        "desc": "[임시] OpenCV·MediaPipe로 자세 교정과 낙상 감지 시스템을 구현하며 영상 데이터를 다뤘습니다."
+      },
+      {
+        "title": "Detail",
+        "ko": "다듬는 태도",
+        "desc": "[임시] 동작하는 것에서 멈추지 않고, 화면과 문장까지 사용자의 입장에서 다시 봅니다."
+      }
+    ],
+    "photo": null
+  },
+  "contact": {
+    "email": null,
+    "github": "https://github.com/jinhyeok409",
+    "links": []
+  },
+  "resumePdf": null
+}
