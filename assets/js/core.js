@@ -6,7 +6,7 @@ export function loadJSON(name) {
   if (!cache.has(name)) {
     cache.set(
       name,
-      fetch(`data/${name}.json`).then((res) => {
+      fetch(new URL(`../../data/${name}.json`, import.meta.url)).then((res) => {
         if (!res.ok) throw new Error(`data/${name}.json: ${res.status}`);
         return res.json();
       })

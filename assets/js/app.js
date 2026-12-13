@@ -393,6 +393,11 @@ async function boot() {
     renderHeader(profile, page);
     const opts = (await pages[page]?.(profile)) || {};
     renderFooter(profile, { flush: opts.flushFooter });
+    if (new URLSearchParams(location.search).has("lab")) {
+      const { switcher } = await import("./lab-switcher.js");
+      main.insertAdjacentHTML("beforeend", switcher(page));
+      document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="assets/css/lab.css">');
+    }
     initReveal();
     initCursor();
   } catch (err) {
