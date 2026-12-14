@@ -20,11 +20,12 @@
   .red { color: var(--red); }
   .muted { color: var(--gray); }
 
-  header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 5mm; border-bottom: 1.5pt solid var(--ink); }
+  header { display: grid; grid-template-columns: 24mm 1fr auto; gap: 0 6mm; align-items: end; padding-bottom: 5mm; border-bottom: 1.5pt solid var(--ink); }
   h1 { font-size: 30pt; font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
   h1 .light { font-weight: 200; font-size: 0.62em; letter-spacing: -0.02em; margin-left: 4pt; }
   h1 em { font-style: normal; color: var(--red); }
   .lead { margin-top: 3mm; font-size: 10.5pt; font-weight: 300; letter-spacing: -0.01em; }
+  .photo { width: 24mm; height: 32mm; object-fit: cover; object-position: 50% 18%; display: block; }
   .contact { text-align: right; line-height: 1.75; text-transform: none; }
 
   section { display: grid; grid-template-columns: 30mm 1fr; gap: 0 6mm; padding: 3.6mm 0 3.2mm; border-bottom: var(--hair); }
@@ -53,6 +54,7 @@
 </head>
 <body>
   <header>
+    <img class="photo" src="../assets/img/profile.jpg" alt="김진혁 증명사진">
     <div>
       <h1>김진혁<span class="light">Jinhyeok Kim</span><em>.</em></h1>
       <p class="lead">일하면서 발견한 불편을 직접 도구로 바꾸는 소프트웨어 개발자</p>
