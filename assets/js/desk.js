@@ -49,13 +49,13 @@ const LAYOUT = {
 };
 
 const PROPS = `
-  <div class="on-desk prop prop--mat" data-prop="mat"></div>
-  <div class="on-desk prop prop--sheet" data-prop="sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="on-desk prop prop--ring" data-prop="ring"></div>
-  <div class="on-desk prop prop--clips" data-prop="clips"><i></i><i></i></div>
-  <div class="on-desk prop prop--note" data-prop="note"><b>To review</b>김진혁 · SW Developer<br><s>About</s> → Projects<br>Resume · Contact</div>
-  <div class="on-desk prop prop--pen" data-prop="pen"></div>
-  <div class="on-desk prop prop--mug" data-prop="mug"></div>`;
+  <div aria-hidden="true" class="on-desk prop prop--mat" data-prop="mat"></div>
+  <div aria-hidden="true" class="on-desk prop prop--sheet" data-prop="sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div aria-hidden="true" class="on-desk prop prop--ring" data-prop="ring"></div>
+  <div aria-hidden="true" class="on-desk prop prop--clips" data-prop="clips"><i></i><i></i></div>
+  <div aria-hidden="true" class="on-desk prop prop--note" data-prop="note"><b>To review</b>김진혁 · SW Developer<br><s>About</s> → Projects<br>Resume · Contact</div>
+  <div aria-hidden="true" class="on-desk prop prop--pen" data-prop="pen"></div>
+  <div aria-hidden="true" class="on-desk prop prop--mug" data-prop="mug"></div>`;
 
 function boardHTML(file, i) {
   return `
