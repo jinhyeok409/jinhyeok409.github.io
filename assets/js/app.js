@@ -285,7 +285,7 @@ const pages = {
           <div><dt class="mono">Period</dt><dd>${esc(p.period)}</dd></div>
           <div><dt class="mono">Role</dt><dd>${esc(p.role)}<br><span class="muted" style="font-weight:300">${esc(p.type)}</span></dd></div>
           <div><dt class="mono">Stack</dt><dd>${p.stack.map(esc).join(", ")}</dd></div>
-          <div><dt class="mono">Links</dt><dd>${p.links.length ? p.links.map((l) => `<a class="link-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("") : '<span class="muted" style="font-weight:300">비공개 · 업무용</span>'}</dd></div>
+          <div><dt class="mono">Links</dt><dd>${p.links.length ? p.links.map((l) => `<a class="link-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("") : `<span class="muted" style="font-weight:300">${esc(p.linkNote || "공개 링크 없음")}</span>`}</dd></div>
         </dl>
 
         <figure class="cover" data-fade>
@@ -399,6 +399,21 @@ const pages = {
         </div>
       </section>`;
   },
+
+  async notfound() {
+    main.innerHTML = `
+      ${pageHead({
+        label: "404",
+        index: "— / —",
+        titleLines: ["Page", '<span class="light">not found.</span>'],
+        sub: "찾으시는 페이지가 없습니다. 주소를 확인하거나 홈으로 돌아가 주세요.",
+      })}
+      <section class="section">
+        <div class="wrap">
+          <a class="btn" href="index.html" data-cursor="Home">Back to home →</a>
+        </div>
+      </section>`;
+  },
 };
 
 /* ----------------------------------------------------------------------- */
@@ -412,11 +427,6 @@ async function boot() {
     renderHeader(profile, page);
     const opts = (await pages[page]?.(profile)) || {};
     renderFooter(profile, { flush: opts.flushFooter });
-    if (new URLSearchParams(location.search).has("lab")) {
-      const { switcher } = await import("./lab-switcher.js");
-      main.insertAdjacentHTML("beforeend", switcher(page));
-      document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="assets/css/lab.css">');
-    }
     initReveal();
     initCursor();
   } catch (err) {
