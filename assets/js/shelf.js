@@ -174,15 +174,8 @@ function bookHTML(b) {
     </button>`;
 }
 
-function shelfHTML(s, i) {
-  return `
-    <section class="shelf" data-key="${s.key}">
-      <h2 class="shelf__label"><span>${pad(i + 1)}</span><b>${s.title}</b></h2>
-      <div class="shelf__row">
-        <div class="books">${s.books.map(bookHTML).join("")}</div>
-        <div class="shelf__note"><p class="note" aria-hidden="true"></p></div>
-      </div>
-    </section>`;
+function shelfHTML(s) {
+  return `<section class="shelf" data-key="${s.key}" aria-label="${s.title}"><div class="books">${s.books.map(bookHTML).join("")}</div></section>`;
 }
 
 async function boot() {
@@ -197,12 +190,9 @@ async function boot() {
 
   /* ---- Hover: one book in colour, a note under its shelf ---- */
   let hot = null;
+  const note = document.getElementById("note");
   const showNote = (b) => {
-    const row = el(b).closest(".shelf__row");
-    const note = row.querySelector(".note");
-    note.innerHTML = `<b>${esc(b.title)}</b><span>${esc(b.note || "")}</span>${b.tag ? `<i>${esc(b.tag)}</i>` : ""}`;
-    const x = el(b).offsetLeft;
-    note.style.setProperty("--nx", `${Math.max(0, Math.min(x, row.clientWidth - note.offsetWidth))}px`);
+    note.innerHTML = `<i>${pad(b.si + 1)} · ${esc(b.shelf.title)}${b.tag ? ` · ${esc(b.tag)}` : ""}</i><b>${esc(b.title)}</b><span>${esc(b.note || "")}</span>`;
     note.classList.add("is-on");
   };
   const heat = (b) => {
@@ -216,7 +206,7 @@ async function boot() {
   const cool = () => {
     if (!hot) return;
     el(hot).classList.remove("is-hot");
-    el(hot).closest(".shelf__row").querySelector(".note").classList.remove("is-on");
+    note.classList.remove("is-on");
     kase.classList.remove("is-picking");
     hot = null;
   };
