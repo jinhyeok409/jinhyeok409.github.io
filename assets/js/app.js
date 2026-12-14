@@ -30,7 +30,8 @@ const pageHead = ({ label, index, titleLines, sub, extra = "" }) => `
     </div>
   </header>`;
 
-const tagsOf = (p) => [p.featured ? "featured" : "", p.category, p.type.toLowerCase()].filter(Boolean).join(" ");
+const wip = (p) => p.status === "in-progress";
+const tagsOf = (p) => [p.featured ? "featured" : "", wip(p) ? "wip" : "", p.category, p.type.toLowerCase()].filter(Boolean).join(" ");
 
 const indexHead = `
   <div class="index__head mono" aria-hidden="true">
@@ -40,7 +41,7 @@ const indexHead = `
 const indexRow = (p, i) => `
   <a class="index__row" href="project.html?id=${encodeURIComponent(p.id)}" data-cursor="View" data-tags="${esc(tagsOf(p))}">
     <span class="index__no mono">${pad(i + 1)}</span>
-    <span class="index__title">${esc(p.title)}</span>
+    <span class="index__title">${esc(p.title)}${wip(p) ? '<span class="badge mono">In progress</span>' : ""}</span>
     <span class="index__desc">${esc(p.summary)}</span>
     <span class="index__stack mono">${p.stack.slice(0, 3).map(esc).join(" / ")}</span>
     <span class="index__year mono">${esc(p.year)}</span>
@@ -185,7 +186,7 @@ const pages = {
   async projects() {
     const [projects, archive] = await Promise.all([loadJSON("projects"), loadJSON("archive")]);
     const filters = [
-      ["all", "All"], ["featured", "Featured"], ["web", "Web"], ["vision", "Vision"],
+      ["all", "All"], ["featured", "Featured"], ["wip", "In progress"], ["web", "Web"], ["vision", "Vision"],
       ["app", "App"], ["automation", "Automation"], ["work", "Work"], ["team", "Team"], ["personal", "Personal"],
     ]
       .map(([key, label]) => [key, label, key === "all" ? projects.length : projects.filter((p) => tagsOf(p).split(" ").includes(key)).length])
@@ -274,7 +275,7 @@ const pages = {
 
     main.innerHTML = `
       ${pageHead({
-        label: `<a class="link-u" href="projects.html">Projects</a> / ${esc(p.type)}`,
+        label: `<a class="link-u" href="projects.html">Projects</a> / ${esc(p.type)}${wip(p) ? " · In progress" : ""}`,
         index: `${pad(i + 1)} / ${pad(projects.length)}`,
         titleLines: [esc(p.title), `<span class="light">${esc(p.titleKo)}</span>`],
         sub: esc(p.summary),

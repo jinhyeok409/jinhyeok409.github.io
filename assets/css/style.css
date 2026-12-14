@@ -249,6 +249,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .index__no { color: var(--accent); transition: color 0.3s; }
 .index__title { font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+.badge { display: inline-block; vertical-align: middle; margin-left: 12px; padding: 3px 7px 2px; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.2; transform: translateY(-3px); }
+.index__row:hover .badge { border-color: var(--bg); color: var(--bg); }
 .index__title .light { font-weight: 200; margin-left: 0.25em; }
 .index__desc { font-size: 15px; font-weight: 300; line-height: 1.45; }
 .index__arrow { justify-self: end; font-size: 22px; transition: transform 0.35s var(--ease), color 0.3s; }
