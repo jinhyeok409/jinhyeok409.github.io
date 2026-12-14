@@ -1,29 +1,52 @@
 {
   "education": [
     {
-      "title": "충북대학교 소프트웨어학과",
+      "title": "충북대학교 소프트웨어학부",
       "sub": "Chungbuk National University · B.S. Software",
-      "period": "[임시] 20XX — 재학 중",
-      "note": "4학년 1학기 수료 후 휴학"
+      "period": "2020 — 재학 중",
+      "note": "4학년 1학기 수료 후 휴학 · 주요 과목: 자료구조, 운영체제, 컴퓨터 네트워크, 서버프로그래밍, 소프트웨어공학, 임베디드시스템, 확률및통계"
     }
   ],
   "experience": [
     {
-      "title": "KAIST 행정직 인턴",
-      "sub": "Korea Advanced Institute of Science and Technology",
-      "period": "[임시] 2026 — 현재",
-      "note": "[임시] 소속 부서와 주요 업무를 입력해 주세요."
+      "title": "KAIST 자연과학대학 행정 인턴",
+      "sub": "KAIST College of Natural Sciences · 학장 전실",
+      "period": "2026.07 — 현재",
+      "note": [
+        "공동 강의실 예약·변경·문의 처리와 학과 간 공간 배정 조율",
+        "학장 면담·회의·인터뷰 일정 조사, 부서 간 연락과 안내문 작성",
+        "반복 예약 업무를 자동화한 강의실 예약 통합관리대장 제작·실무 적용",
+        "홈페이지 PHP 업그레이드 견적을 340만 원에서 310만 원으로 조정",
+        "뉴스레터 재구축 외주 업체를 직접 조사해 1,600만 원 제안과 비교할 약 400만 원 견적 확보"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "AI 기술 「행정」업무 적용 사례 공모전 우수상",
+      "sub": "KAIST 행정발전센터 · AI를 활용한 강의실 예약관리 업무 효율화 및 통합 관리대장 구축",
+      "period": "2026.11"
     }
   ],
   "certifications": [
-    { "title": "정보처리기사", "sub": "Engineer Information Processing · 한국산업인력공단", "period": "[임시] 20XX.XX" },
-    { "title": "SQLD", "sub": "SQL Developer · 한국데이터산업진흥원", "period": "[임시] 20XX.XX" },
-    { "title": "ADsP", "sub": "Advanced Data Analytics Semi-Professional · 한국데이터산업진흥원", "period": "[임시] 20XX.XX" }
+    { "title": "정보처리기사", "sub": "Engineer Information Processing · 한국산업인력공단", "period": "" },
+    { "title": "SQLD", "sub": "SQL Developer · 한국데이터산업진흥원", "period": "2026.06" },
+    { "title": "ADsP", "sub": "Advanced Data Analytics Semi-Professional · 한국데이터산업진흥원", "period": "2026.06" },
+    { "title": "빅데이터분석기사", "sub": "Engineer Big Data Analysis · 한국데이터산업진흥원", "period": "필기 합격" },
+    { "title": "TOEIC 780", "sub": "Test of English for International Communication", "period": "" }
+  ],
+  "etc": [
+    {
+      "title": "매장 물류 · 외식 매장 아르바이트",
+      "sub": "마트 주류 진열·재고 확인·발주 보조 / 외식 매장 주문 출고 관리",
+      "period": "~ 2026.07"
+    }
   ],
   "skills": [
-    { "group": "Language", "items": ["TypeScript", "JavaScript", "Python", "Java", "Dart", "SQL"] },
-    { "group": "Frontend", "items": ["React", "Next.js", "Flutter", "Electron", "TailwindCSS"] },
-    { "group": "Backend / Data", "items": ["Supabase", "PostgreSQL", "Prisma", "Docker"] },
-    { "group": "Vision", "items": ["OpenCV", "MediaPipe"] }
+    { "group": "Language", "items": ["Python", "TypeScript", "JavaScript", "Java", "C", "Dart", "SQL"] },
+    { "group": "Frontend", "items": ["React", "Next.js", "Flutter", "Electron"] },
+    { "group": "Backend / Data", "items": ["Supabase", "PostgreSQL", "Prisma", "Flask", "Docker"] },
+    { "group": "Vision / Embedded", "items": ["OpenCV", "MediaPipe", "YOLOv8", "PyTorch", "Raspberry Pi"] },
+    { "group": "Work tools", "items": ["Excel", "ChatGPT"] }
   ]
 }

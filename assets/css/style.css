@@ -397,6 +397,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .entry .entry__sub { font-weight: 300; color: var(--gray); font-size: 15px; }
 .entry .entry__period { text-align: right; grid-row: 1; grid-column: 2; padding-top: 6px; }
 .entry .entry__note { grid-column: 1 / -1; font-size: 15px; font-weight: 300; margin-top: 6px; }
+.entry__list li { position: relative; padding: 4px 0 4px 22px; }
+.entry__list li::before { content: "—"; position: absolute; left: 0; color: var(--red); font-family: var(--mono); font-size: 12px; top: 6px; }
 
 .skills { display: grid; grid-template-columns: 160px 1fr; }
 .skills dt { padding: 14px 0; border-bottom: var(--hair); color: var(--gray); }
@@ -431,7 +433,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .index__row.is-hidden { display: none; }
 
-.archive li a {
+.archive li a, .archive li > div {
   display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) 120px 72px; gap: 0 20px; align-items: baseline;
   padding: 16px 0; border-bottom: var(--hair);
   transition: color 0.2s;
@@ -441,7 +443,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .archive .d { font-weight: 300; font-size: 15px; }
 
 @media (max-width: 820px) {
-  .archive li a { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .archive li a, .archive li > div { grid-template-columns: 1fr auto; row-gap: 4px; }
   .archive .n, .archive .s { display: none; }
   .archive .d { grid-column: 1 / -1; grid-row: 2; }
 }

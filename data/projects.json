@@ -1,65 +1,221 @@
 [
   {
+    "id": "classroom-booking",
+    "title": "Booking Ledger",
+    "titleKo": "강의실 예약 통합관리대장",
+    "summary": "강의실 반복 예약을 기간·요일 입력 한 번으로 등록하는 행정 업무 도구",
+    "year": "2026",
+    "period": "2026.10 — 2026.12",
+    "type": "Work",
+    "role": "업무 분석 · 규칙 정의 · 도구 제작",
+    "featured": true,
+    "category": "automation",
+    "stack": ["Excel", "ChatGPT"],
+    "links": [],
+    "overview": "KAIST 자연과학대학 행정 인턴으로 일하며 만든 강의실 예약 관리 도구입니다. 정규수업 한 건을 등록할 때마다 20~30칸을 손으로 채우던 방식을, 기간과 요일 조건을 한 번 입력하면 반복 일정이 채워지는 방식으로 바꿨습니다. 실제 업무에 쓰이고 있고, KAIST 행정 AI 공모전에서 우수상을 받았습니다.",
+    "sections": [
+      {
+        "title": "Problem",
+        "body": [
+          "정규수업 한 건을 등록하려면 같은 내용을 20~30칸에 옮겨 적어야 했고, 한 건에 약 5~10분이 걸렸습니다.",
+          "여러 학과의 요청이 겹치면 배정한 뒤에야 충돌을 발견해 다시 조정해야 했습니다."
+        ]
+      },
+      {
+        "title": "What I did",
+        "body": [
+          "담당자가 쓰던 엑셀을 바탕으로 반복 예약 규칙과 필요한 입력 항목을 정의",
+          "ChatGPT를 활용해 날짜 자동 입력, 중복 사전 확인, 강의실·날짜별 시간 정렬 기능 구현",
+          "학기 시간표를 생성하고 출력하는 기능 추가",
+          "만든 결과를 실제 예약 기록과 대조해 검증"
+        ]
+      },
+      {
+        "title": "Challenge",
+        "body": [
+          "실제로 두 학과의 예약이 겹친 일이 있었습니다. 우선 사용 권한에 따라 배정하고, 다른 학과에는 협조를 구해 대체 공간을 확보했습니다.",
+          "같은 충돌을 미리 발견할 수 있도록 이후 도구에 중복 확인 기능을 넣었습니다."
+        ]
+      },
+      {
+        "title": "Result",
+        "body": [
+          "수기 입력 방식을 기간·요일 조건 입력 방식으로 전환해 실제 행정 업무에 적용",
+          "KAIST 행정발전센터 「AI 기술 행정업무 적용 사례 공모전」 우수상 (2026.11)"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gongcheck",
     "title": "Gongcheck",
     "titleKo": "공책",
-    "summary": "공기업 취업 준비생을 위한 공고·전형·학습 기록 관리 플랫폼",
+    "summary": "공기업 준비생을 위한 채용 공고·자격 인증·준비 현황 관리 플랫폼",
     "year": "2026",
     "period": "2026.12 — 진행 중",
     "type": "Personal",
-    "role": "기획 · 설계 · 풀스택 개발",
+    "role": "서비스 기획 · 설계 · 개발 검수",
     "featured": true,
     "category": "web",
     "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/Gongcheck" }],
-    "overview": "공기업 취업 준비생이 채용 공고, 지원 전형, 공부 기록을 한곳에서 관리하고, 인증한 성과에 따라 도트 캐릭터를 성장시키는 웹 플랫폼입니다.",
+    "overview": "공기업 준비생이 관심 직렬의 채용 공고를 찾고, 자격 인증과 준비 현황을 한곳에서 확인하는 웹 플랫폼입니다. 인증한 성과에 따라 캐릭터 '밍글'이 성장하고, 직렬별 랭크와 커뮤니티로 동기를 이어가도록 설계했습니다.",
     "sections": [
-      { "title": "Problem", "body": ["[임시] 공기업 채용은 기관마다 전형과 일정이 달라 정보를 따로 모으고 관리해야 합니다."] },
-      { "title": "What I did", "body": ["제품 기획, 기능 명세, 기술 설계, 로드맵, 의사결정 기록을 문서로 분리하고 기능 ID로 연결", "Supabase 기반 인증과 데이터 모델, 마이그레이션 설계", "[임시] 화면 구성과 성장 시스템 구현"] },
-      { "title": "Result", "body": ["[임시] 진행 중인 프로젝트입니다. 결과와 지표는 추후 업데이트합니다."] }
+      {
+        "title": "Problem",
+        "body": [
+          "공기업 채용은 기관마다 공고와 전형이 흩어져 있어, 준비생이 관심 직렬의 공고와 자신의 준비 상태를 한 번에 보기 어렵습니다."
+        ]
+      },
+      {
+        "title": "What I did",
+        "body": [
+          "채용 공고, 자격 인증, 직렬별 랭크, 커뮤니티 기능을 기획",
+          "대시보드, 내비게이션, 관리자 필터 구성과 캐릭터 '밍글'의 성장·보상 방향 설계",
+          "제품 기획·기능 명세·기술 설계·로드맵·의사결정 기록을 문서로 나누고 기능 ID로 연결",
+          "공공데이터포털 API 사용 승인을 받아 공고 데이터 연동 준비"
+        ]
+      },
+      {
+        "title": "Challenge",
+        "body": [
+          "지역·상태 필터가 중복되는 문제를 찾아 수정했고, 공고가 20개까지만 보이는 문제를 확인해 추적했습니다.",
+          "앞으로 직렬이 늘어날 것을 고려해 확장 가능한 분류 기준을 검토했습니다."
+        ]
+      }
     ]
   },
   {
     "id": "posecorrection",
     "title": "PoseCorrection",
     "titleKo": "자세 교정 앱",
-    "summary": "웹캠으로 자세를 분석해 교정 방법을 안내하는 데스크톱 앱",
+    "summary": "웹캠으로 자세를 판별하고 맞춤 교정·스트레칭을 안내하는 데스크톱 앱",
     "year": "2025",
-    "period": "2025.01 — 2025.11",
+    "period": "2025.03 — 2025.10",
     "type": "Team",
-    "role": "[임시] 역할 입력 필요",
+    "role": "요구사항 정리 · 프런트엔드",
     "featured": true,
     "category": "vision",
-    "stack": ["React", "Electron", "Python", "MediaPipe"],
+    "stack": ["React", "Electron", "Python", "MediaPipe", "PyTorch"],
     "links": [
       { "label": "App", "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-front" },
       { "label": "Server", "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-back" }
     ],
-    "overview": "웹캠 영상에서 자세를 분석해 교정 방법을 안내하고, 자세 변화 기록을 보여주는 데스크톱 앱입니다.",
+    "overview": "사용자가 웹캠 앞에서 자신의 자세를 확인하고, 판별 결과에 맞는 교정 방법과 스트레칭 안내를 받을 수 있게 하는 데스크톱 앱입니다. MediaPipe와 PyTorch로 자세 라벨 9종을 다뤘습니다.",
     "sections": [
-      { "title": "Problem", "body": ["[임시] 오래 앉아 일하는 사용자는 자세가 무너지는 순간을 스스로 알아차리기 어렵습니다."] },
-      { "title": "What I did", "body": ["[임시] 담당 역할과 구현 내용을 입력해 주세요."] },
-      { "title": "Result", "body": ["[임시] 결과와 성과를 입력해 주세요."] }
+      {
+        "title": "What I did",
+        "body": [
+          "요구사항과 유즈케이스 정리",
+          "자세 판별 결과에 따른 스트레칭 추천·안내 화면 구현",
+          "앱 사용 방법을 알려주는 도움말 화면 구현"
+        ]
+      },
+      {
+        "title": "Challenge",
+        "body": [
+          "카메라 확인 단계와 기준 자세를 캡처하는 단계에서 화면에 무엇을 보여줄지 구분해야 했습니다. 카메라 미리보기와 MediaPipe 스켈레톤 표시를 단계별로 나누는 방식을 검토했습니다."
+        ]
+      }
     ]
   },
   {
     "id": "fall-detection",
     "title": "Fall Detection",
-    "titleKo": "낙상 감지 시스템",
-    "summary": "실내 영상에서 어깨 높이 변화를 추적해 낙상 징후를 감지",
+    "titleKo": "낙상 감지 · 제스처 조명",
+    "summary": "자세 추정으로 낙상 징후를 감지하고, 손동작으로 조명을 제어하는 임베디드 시스템",
     "year": "2025",
     "period": "2025.03 — 2025.06",
     "type": "Team",
-    "role": "[임시] 역할 입력 필요",
+    "role": "영상 처리 · 감지 로직 · 서버 연동",
     "featured": true,
     "category": "vision",
-    "stack": ["Python", "OpenCV", "MediaPipe", "Raspberry Pi"],
+    "stack": ["Python", "OpenCV", "Raspberry Pi", "Flask"],
     "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/embed" }],
-    "overview": "OpenCV와 MediaPipe Pose로 사람의 골격을 실시간 추적하고, 어깨선이 급격히 내려가면 낙상으로 판단해 알리는 임베디드 시스템입니다. 손동작으로 스마트 조명을 제어하는 기능도 함께 구현했습니다.",
+    "overview": "Raspberry Pi와 Coral Edge TPU 환경에서 자세 추정 결과를 활용해 낙상 징후를 감지하는 프로토타입입니다. 감지된 장면은 Flask 서버로 보내 확인할 수 있게 했고, 손동작으로 스마트 전구(Tapo L530)를 제어하는 기능도 함께 다뤘습니다.",
     "sections": [
-      { "title": "Problem", "body": ["혼자 지내는 노약자의 낙상은 발견이 늦어지기 쉽습니다. 몸에 기기를 달지 않고 감지하는 방법이 필요했습니다."] },
-      { "title": "What I did", "body": ["MediaPipe Pose로 스켈레톤을 추적하고 어깨선 Y좌표 변화량으로 낙상 판정", "낙상 감지 시 사진을 캡처해 관리자에게 알림 전송", "손동작 인식으로 스마트 전구(Tapo L530) 제어"] },
-      { "title": "Challenge", "body": ["실시간 추적의 정확도와 Raspberry Pi 4 환경에서의 지연 시간을 줄이는 것이 과제였습니다."] }
+      {
+        "title": "Problem",
+        "body": [
+          "혼자 지내는 노약자의 낙상은 발견이 늦어지기 쉽습니다. 몸에 기기를 달지 않고 카메라만으로 감지하는 방법이 필요했습니다."
+        ]
+      },
+      {
+        "title": "What I did",
+        "body": [
+          "Python·OpenCV로 카메라 영상을 처리하고 자세 추정 결과에서 어깨 좌표 추출",
+          "감지된 이미지를 Flask 서버로 전송하는 흐름 연결",
+          "손 제스처로 스마트 조명을 켜고 끄는 제어 기능"
+        ]
+      },
+      {
+        "title": "Challenge",
+        "body": [
+          "순간적인 움직임과 실제 낙상을 구분해야 했습니다. 어깨 좌표의 변화가 여러 프레임에 걸쳐 이어지는지 확인하는 조건을 넣어 오탐을 줄였습니다."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yolo-rps",
+    "title": "Hand Sign Detector",
+    "titleKo": "YOLOv8 가위바위보 인식",
+    "summary": "영상에서 손을 찾아 가위·바위·보를 구분하는 객체 탐지 모델",
+    "year": "2026",
+    "period": "2026.06",
+    "type": "Personal",
+    "role": "데이터셋 구성 · 모델 학습 · 평가",
+    "featured": false,
+    "category": "vision",
+    "stack": ["Python", "YOLOv8", "OpenCV"],
+    "links": [],
+    "overview": "손 이미지 데이터셋으로 YOLOv8 모델을 학습시켜, 영상 속 손 모양을 찾아 가위·바위·보를 구분하도록 만들었습니다. 웹캠으로 실시간 추론까지 연결했습니다.",
+    "sections": [
+      {
+        "title": "What I did",
+        "body": [
+          "손 이미지 데이터셋 정리와 YOLOv8 모델 학습",
+          "Precision, Recall, mAP 기준으로 모델 성능 평가",
+          "웹캠 영상 실시간 추론"
+        ]
+      },
+      {
+        "title": "Result",
+        "body": [
+          "모델 평가 결과 Precision 94.6% · Recall 92.2% · mAP50 94.9%"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tripset",
+    "title": "Tripset",
+    "titleKo": "여행 커뮤니티 앱",
+    "summary": "여행 일정과 이야기를 나누는 앱의 Flutter 채팅 화면",
+    "year": "2024",
+    "period": "2024.04 — 2024.06",
+    "type": "Team",
+    "role": "Flutter 프런트엔드 · 채팅",
+    "featured": false,
+    "category": "app",
+    "stack": ["Flutter", "Dart"],
+    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_tripset" }],
+    "overview": "여행 일정 관리와 커뮤니티 기능을 갖춘 모바일 앱 'TRIPSET.'의 Flutter 프런트엔드입니다. 채팅방 목록과 대화 화면을 맡았습니다.",
+    "sections": [
+      {
+        "title": "What I did",
+        "body": [
+          "채팅방 목록 화면과 채팅방 추가 버튼",
+          "메시지 입력·전송 UI와 송신자·수신자별 말풍선",
+          "새 메시지가 오면 최신 메시지로 자동 스크롤"
+        ]
+      },
+      {
+        "title": "Challenge",
+        "body": [
+          "채팅방 목록 API를 연동하는 과정에서 403 응답과 한글 표시 문제를 다뤘습니다."
+        ]
+      }
     ]
   },
   {
@@ -75,27 +231,16 @@
     "category": "web",
     "stack": ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "React Query"],
     "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/Taskflow" }],
-    "overview": "프론트엔드, 백엔드, DB, 인증, 배포까지 직접 구현한 칸반 방식의 프로젝트 관리 웹앱입니다.",
+    "overview": "프런트엔드, 백엔드, DB, 인증, 배포까지 직접 구현한 칸반 방식의 프로젝트 관리 웹앱입니다.",
     "sections": [
-      { "title": "What I did", "body": ["Docker 기반 PostgreSQL 로컬 개발 환경 구성", "Prisma로 User·Board 데이터 모델 설계와 마이그레이션", "REST API(/api/boards)와 React Query 기반 서버 상태 관리"] }
-    ]
-  },
-  {
-    "id": "tripset",
-    "title": "Tripset",
-    "titleKo": "여행 커뮤니티 앱",
-    "summary": "여행 일정을 관리하고 이야기를 나누는 앱의 프런트엔드",
-    "year": "2024",
-    "period": "2024.04 — 2024.06",
-    "type": "Team",
-    "role": "프런트엔드",
-    "featured": false,
-    "category": "app",
-    "stack": ["Flutter", "Dart"],
-    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_tripset" }],
-    "overview": "여행 일정 관리와 여행 커뮤니티 기능을 갖춘 모바일 앱의 Flutter 프런트엔드입니다.",
-    "sections": [
-      { "title": "What I did", "body": ["[임시] 담당 화면과 기능을 입력해 주세요."] }
+      {
+        "title": "What I did",
+        "body": [
+          "Docker 기반 PostgreSQL 로컬 개발 환경 구성",
+          "Prisma로 User·Board 데이터 모델 설계와 마이그레이션",
+          "REST API(/api/boards)와 React Query 기반 서버 상태 관리"
+        ]
+      }
     ]
   },
   {
@@ -106,14 +251,17 @@
     "year": "2023",
     "period": "2023.10 — 2023.12",
     "type": "Team",
-    "role": "[임시] 역할 입력 필요",
+    "role": "[확인 필요] 담당 역할",
     "featured": false,
     "category": "web",
     "stack": ["Java", "JSP", "HTML/CSS"],
     "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_futsalmate" }],
     "overview": "풋살 경기 일정을 등록하고 참가 여부를 투표로 모으는 웹 서비스입니다.",
     "sections": [
-      { "title": "What I did", "body": ["[임시] 담당 기능을 입력해 주세요."] }
+      {
+        "title": "What I did",
+        "body": ["[확인 필요] 담당 기능을 입력해 주세요."]
+      }
     ]
   }
 ]

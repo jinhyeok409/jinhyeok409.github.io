@@ -119,7 +119,7 @@ const pages = {
           <div class="numbers" data-fade>
             <div><span class="mono">Projects</span><strong>${pad(projects.length)}</strong></div>
             <div><span class="mono">Certifications</span><strong>${pad(resume.certifications.length)}</strong></div>
-            <div><span class="mono">Experience</span><strong>${pad(resume.experience.length)}</strong></div>
+            <div><span class="mono">Awards</span><strong>${pad((resume.awards || []).length)}</strong></div>
             <div><span class="mono">Skills</span><strong>${pad(skillCount)}<sup>+</sup></strong></div>
           </div>
         </div>
@@ -168,14 +168,25 @@ const pages = {
               </li>`).join("")}
           </ul>
         </div>
-      </section>`;
+      </section>
+
+      ${about.episode ? `
+      <section class="section">
+        <div class="wrap">
+          ${sectionHead(3, "Episode", 'How I <span class="light">work</span>')}
+          <div class="detail-overview" style="padding-bottom:0">
+            <span class="mono"><span class="red">●</span> ${esc(about.episode.title)}</span>
+            <p class="lead" data-fade>${esc(about.episode.body)}</p>
+          </div>
+        </div>
+      </section>` : ""}`;
   },
 
   async projects() {
     const [projects, archive] = await Promise.all([loadJSON("projects"), loadJSON("archive")]);
     const filters = [
       ["all", "All"], ["featured", "Featured"], ["web", "Web"], ["vision", "Vision"],
-      ["app", "App"], ["team", "Team"], ["personal", "Personal"],
+      ["app", "App"], ["automation", "Automation"], ["work", "Work"], ["team", "Team"], ["personal", "Personal"],
     ]
       .map(([key, label]) => [key, label, key === "all" ? projects.length : projects.filter((p) => tagsOf(p).split(" ").includes(key)).length])
       .filter(([, , n]) => n > 0);
@@ -208,13 +219,13 @@ const pages = {
           <ul class="archive">
             ${archive.map((a, i) => `
               <li data-fade data-delay="${i * 60}">
-                <a href="${esc(a.url)}" target="_blank" rel="noopener" data-cursor="GitHub ↗">
+                <${a.url ? `a href="${esc(a.url)}" target="_blank" rel="noopener" data-cursor="GitHub ↗"` : "div"}>
                   <span class="n mono red">${pad(i + 1)}</span>
                   <span class="t">${esc(a.title)}</span>
                   <span class="d">${esc(a.desc)}</span>
                   <span class="s mono">${esc(a.stack)}</span>
-                  <span class="y mono" style="text-align:right">${esc(a.year)} ↗</span>
-                </a>
+                  <span class="y mono" style="text-align:right">${esc(a.year)}${a.url ? " ↗" : ""}</span>
+                </${a.url ? "a" : "div"}>
               </li>`).join("")}
           </ul>
         </div>
@@ -274,7 +285,7 @@ const pages = {
           <div><dt class="mono">Period</dt><dd>${esc(p.period)}</dd></div>
           <div><dt class="mono">Role</dt><dd>${esc(p.role)}<br><span class="muted" style="font-weight:300">${esc(p.type)}</span></dd></div>
           <div><dt class="mono">Stack</dt><dd>${p.stack.map(esc).join(", ")}</dd></div>
-          <div><dt class="mono">Links</dt><dd>${p.links.map((l) => `<a class="link-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</dd></div>
+          <div><dt class="mono">Links</dt><dd>${p.links.length ? p.links.map((l) => `<a class="link-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("") : '<span class="muted" style="font-weight:300">비공개 · 업무용</span>'}</dd></div>
         </dl>
 
         <figure class="cover" data-fade>
@@ -318,7 +329,9 @@ const pages = {
       <div class="entry" data-fade>
         <div><h3>${esc(e.title)}</h3><p class="entry__sub">${esc(e.sub)}</p></div>
         <span class="entry__period mono">${esc(e.period)}</span>
-        ${e.note ? `<p class="entry__note">${esc(e.note)}</p>` : ""}
+        ${Array.isArray(e.note)
+          ? `<ul class="entry__note entry__list">${e.note.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
+          : e.note ? `<p class="entry__note">${esc(e.note)}</p>` : ""}
       </div>`;
     const block = (no, en, ko, body) => `
       <section class="block">
@@ -338,15 +351,22 @@ const pages = {
         label: "Resume",
         index: "03 / 04",
         titleLines: ['Resume<span class="red">.</span>'],
-        sub: "학력, 경력, 자격과 기술을 한눈에 볼 수 있도록 정리했습니다.",
+        sub: "학력, 경력, 수상, 자격과 기술을 한눈에 볼 수 있도록 정리했습니다.",
         extra: `<div class="download" style="grid-column:7/13">${pdf}</div>`,
       })}
       <section class="section">
         <div class="wrap">
-          ${block(1, "Education", "학력", resume.education.map(entry).join(""))}
-          ${block(2, "Experience", "경력", resume.experience.map(entry).join(""))}
-          ${block(3, "Certifications", "자격", resume.certifications.map(entry).join(""))}
-          ${block(4, "Skills", "기술", `
+          ${[
+            ["education", "Education", "학력"],
+            ["experience", "Experience", "경력"],
+            ["awards", "Awards", "수상"],
+            ["certifications", "Certifications", "자격·어학"],
+            ["etc", "Other", "기타 경험"],
+          ]
+            .filter(([key]) => resume[key]?.length)
+            .map(([key, en, ko], i) => block(i + 1, en, ko, resume[key].map(entry).join("")))
+            .join("")}
+          ${block(6, "Skills", "기술", `
             <dl class="skills" data-fade>
               ${resume.skills.map((g) => `<dt class="mono">${esc(g.group)}</dt><dd>${g.items.map((s) => `<span>${esc(s)}</span>`).join("")}</dd>`).join("")}
             </dl>`)}
