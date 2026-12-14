@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Desk — four clipboards lying on the reviewer's desk.
+   Pick one up: it swoops to the centre and the rest of the desk blurs.
+   Builds on dossier.css (board, sheets, page layouts).
+   ========================================================================== */
+
+.desk {
+  --lay: 46deg;      /* how far a board lies back on the desk */
+  --ds: 0.4;         /* board scale on the desk */
+  --swoop: cubic-bezier(0.25, 1.12, 0.35, 1);
+  background:
+    linear-gradient(rgba(13, 13, 13, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(13, 13, 13, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(120% 90% at 50% 40%, #f3f2ef 0%, var(--desk) 60%, #d6d5d0 100%);
+}
+
+.desk__title {
+  position: fixed; left: 24px; top: 56px; z-index: 1;
+  font-size: clamp(28px, 4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98;
+  pointer-events: none;
+  transition: opacity 0.5s, filter 0.5s;
+}
+.desk__title .light { font-weight: 200; }
+.desk__hint {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 5;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+  transition: opacity 0.4s;
+}
+.desk.has-active .desk__title { opacity: 0.25; filter: blur(4px); }
+.desk.has-active .desk__hint { opacity: 0; }
+
+/* Stage: boards are placed from the centre ----------------------------- */
+.desk-stage { display: block; padding: 0; perspective: 1900px; perspective-origin: 50% 30%; }
+
+.desk .board {
+  --x: 0px; --y: 0px; --r: 0deg; --lift: 0px;
+  position: absolute; left: 50%; top: 50%;
+  margin-left: calc(var(--pw) * -0.55);
+  margin-top: calc(var(--ph) * -0.565);
+  transform:
+    translate3d(var(--x), var(--y), var(--lift))
+    rotateX(var(--lay)) rotateZ(var(--r)) scale(var(--ds));
+  transition: transform 0.85s var(--swoop), filter 0.5s, opacity 0.5s;
+  cursor: pointer;
+  z-index: 2;
+}
+.desk .board:not(.is-active):hover { --lift: 40px; }
+.desk .board:not(.is-active):hover .board__face { box-shadow: 0 90px 120px -30px rgba(0, 0, 0, 0.5); }
+.desk .board:not(.is-active) .stack { pointer-events: none; }
+
+/* Picked up */
+.desk .board.is-active {
+  --rx: 14deg; --ry: 0deg;
+  transform: translate3d(0, -26px, 0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(0deg) scale(1);
+  z-index: 20;
+  cursor: default;
+}
+.desk .board.is-active .stack { cursor: pointer; }
+
+/* The rest of the desk goes soft */
+.desk.has-active .board:not(.is-active) {
+  filter: blur(7px) saturate(0.6);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.veil {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(233, 232, 228, 0.35);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s;
+}
+.desk.has-active .veil { opacity: 1; pointer-events: auto; cursor: zoom-out; }
+
+/* Label under each board, readable while it lies on the desk */
+.board__tag {
+  position: absolute; left: 0; right: 0; top: calc(100% + var(--ph) * 0.035);
+  display: flex; align-items: baseline; gap: calc(var(--ph) * 0.03);
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: calc(var(--ph) * 0.045); color: var(--gray);
+  border-top: calc(var(--ph) * 0.005) solid var(--ink); padding-top: calc(var(--ph) * 0.02);
+  pointer-events: none; transition: opacity 0.3s;
+}
+.board__tag b { font-family: var(--font); font-size: calc(var(--ph) * 0.1); font-weight: 800; letter-spacing: -0.04em; text-transform: none; color: var(--ink); line-height: 1; }
+.board__tag em { font-style: normal; margin-left: auto; }
+.desk .board.is-active .board__tag { opacity: 0; }
+
+.controls[hidden] { display: none; }
+.controls { z-index: 30; animation: rise 0.5s 0.35s both; }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (max-width: 640px) {
+  .desk { --lay: 38deg; --ds: 0.42; }
+  .desk__title { top: 48px; font-size: 28px; }
+  .desk__hint { white-space: nowrap; }
+  .desk__hint .muted { display: none; }
+  .desk .board.is-active { --rx: 8deg; transform: translate3d(0, -30px, 0) rotateX(var(--rx)) scale(1); }
+  .desk .controls .controls__focus { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk .board { transition: filter 0.3s, opacity 0.3s; }
+}
