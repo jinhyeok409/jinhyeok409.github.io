@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>김진혁 이력서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #111; --red: #e63312; --gray: #6b6b66; --hair: 0.5pt solid #c9c8c2; }
+  html, body { background: #fff; }
+  body {
+    width: 210mm; min-height: 297mm; padding: 14mm 15mm 12mm;
+    font-family: Pretendard, -apple-system, sans-serif; color: var(--ink);
+    font-size: 8.6pt; line-height: 1.5; word-break: keep-all;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: 0.02em; text-transform: uppercase; }
+  .red { color: var(--red); }
+  .muted { color: var(--gray); }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 5mm; border-bottom: 1.5pt solid var(--ink); }
+  h1 { font-size: 30pt; font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
+  h1 .light { font-weight: 200; font-size: 0.62em; letter-spacing: -0.02em; margin-left: 4pt; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { margin-top: 3mm; font-size: 10.5pt; font-weight: 300; letter-spacing: -0.01em; }
+  .contact { text-align: right; line-height: 1.75; text-transform: none; }
+
+  section { display: grid; grid-template-columns: 30mm 1fr; gap: 0 6mm; padding: 3.6mm 0 3.2mm; border-bottom: var(--hair); }
+  section:last-of-type { border-bottom: 0; }
+  section > h2 { font-size: 10pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  section > h2 .mono { display: block; font-weight: 400; margin-bottom: 1mm; }
+
+  .item + .item { margin-top: 2.6mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .row h3 { font-size: 9.6pt; font-weight: 700; letter-spacing: -0.01em; }
+  .row h3 .light { font-weight: 300; color: var(--gray); margin-left: 3pt; font-size: 0.92em; }
+  .row .mono { white-space: nowrap; }
+  .sub { color: var(--gray); font-weight: 300; }
+  ul { list-style: none; margin-top: 1mm; }
+  li { position: relative; padding-left: 4mm; }
+  li::before { content: "—"; position: absolute; left: 0; color: var(--red); font-size: 7pt; top: 0.5pt; }
+  b { font-weight: 700; }
+
+  .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 6mm; }
+  .certs div { display: flex; justify-content: space-between; border-bottom: var(--hair); padding-bottom: 0.8mm; }
+  .skills { display: grid; grid-template-columns: 26mm 1fr; gap: 0.8mm 3mm; }
+  .skills dt { color: var(--gray); }
+  .skills dd { font-weight: 600; }
+  footer { margin-top: 4mm; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>김진혁<span class="light">Jinhyeok Kim</span><em>.</em></h1>
+      <p class="lead">일하면서 발견한 불편을 직접 도구로 바꾸는 소프트웨어 개발자</p>
+    </div>
+    <div class="contact mono">
+      kjh122764@naver.com<br>
+      github.com/jinhyeok409<br>
+      jinhyeok409.github.io<br>
+      Cheongju, KR
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="mono red">01</span>경력</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>KAIST 자연과학대학 행정 인턴<span class="light">학장 전실</span></h3><span class="mono">2026.07 — 현재</span></div>
+        <ul>
+          <li>반복 예약 업무를 자동화한 <b>강의실 예약 통합관리대장</b> 제작·실무 적용 — 정규수업 1건당 20~30칸 수기 입력을 기간·요일 입력 방식으로 전환</li>
+          <li>공동 강의실 예약·변경·문의 처리, 학과 간 공간 배정 조율 (중복 예약 시 우선권 확인 후 대체 강의실 확보)</li>
+          <li>뉴스레터 재구축 외주 업체를 직접 조사해 기존 <b>1,600만 원</b> 제안과 비교할 <b>약 400만 원</b> 견적 확보</li>
+          <li>홈페이지 PHP 업그레이드 견적 <b>340만 원 → 310만 원</b> 조정</li>
+          <li>학장 면담·회의·인터뷰 일정 조사, 부서 간 연락과 안내문 작성</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono red">02</span>수상</h2>
+    <div class="item">
+      <div class="row"><h3>AI 기술 「행정」업무 적용 사례 공모전 우수상<span class="light">KAIST 행정발전센터</span></h3><span class="mono">2026.11</span></div>
+      <p class="sub">AI를 활용한 강의실 예약관리 업무 효율화 및 통합 관리대장 구축</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono red">03</span>프로젝트</h2>
+    <div>
+      <div class="item">
+        <div class="row"><h3>Booking Ledger<span class="light">강의실 예약 통합관리대장</span></h3><span class="mono">Excel · ChatGPT · 2026</span></div>
+        <p>날짜 자동 입력, 중복 사전 확인, 강의실·날짜별 정렬, 학기 시간표 출력. 실제 예약 기록과 대조해 검증 후 업무 적용</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Gongcheck<span class="light">공기업 준비생 플랫폼 · 개인</span></h3><span class="mono">Next.js · Supabase · 2026</span></div>
+        <p>채용 공고·자격 인증·직렬별 랭크·커뮤니티 기획과 설계, AI 협업 개발. 기획·명세·설계 문서를 기능 ID로 연결해 관리</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>PoseCorrection<span class="light">웹캠 자세 교정 앱 · 팀</span></h3><span class="mono">React · Electron · MediaPipe · 2025</span></div>
+        <p>요구사항·유즈케이스 정리, 자세 판별 결과에 따른 스트레칭 안내·도움말 화면 구현 (자세 라벨 9종)</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Fall Detection<span class="light">낙상 감지 · 제스처 조명 · 팀</span></h3><span class="mono">Python · OpenCV · Raspberry Pi · 2025</span></div>
+        <p>어깨 좌표 변화가 여러 프레임에 이어지는지로 낙상 판정, 감지 이미지를 Flask 서버로 전송, 손동작 조명 제어</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Hand Sign Detector<span class="light">YOLOv8 가위바위보 인식 · 개인</span></h3><span class="mono">YOLOv8 · 2026</span></div>
+        <p>데이터셋 정리, 모델 학습·평가, 웹캠 실시간 추론 — Precision 94.6% · Recall 92.2% · mAP50 94.9%</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Tripset · Taskflow</h3><span class="mono">Flutter · Next.js · Prisma</span></div>
+        <p>여행 앱 Flutter 채팅 화면(팀, 2024) · 칸반 프로젝트 관리 풀스택 웹앱(개인, 2026)</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono red">04</span>학력</h2>
+    <div class="item">
+      <div class="row"><h3>충북대학교 소프트웨어학부</h3><span class="mono">2020 — 재학 중 (휴학)</span></div>
+      <p class="sub">4학년 1학기 수료 · 자료구조, 운영체제, 컴퓨터 네트워크, 서버프로그래밍, 소프트웨어공학, 임베디드시스템</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono red">05</span>자격·어학</h2>
+    <div class="certs">
+      <div><b>정보처리기사</b><span class="mono muted">한국산업인력공단</span></div>
+      <div><b>SQLD</b><span class="mono muted">2026.06</span></div>
+      <div><b>ADsP</b><span class="mono muted">2026.06</span></div>
+      <div><b>빅데이터분석기사</b><span class="mono muted">필기 합격</span></div>
+      <div><b>TOEIC 780</b><span class="mono muted">ETS</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono red">06</span>기술</h2>
+    <dl class="skills">
+      <dt class="mono">Language</dt><dd>Python · TypeScript · JavaScript · Java · C · Dart · SQL</dd>
+      <dt class="mono">Web / App</dt><dd>React · Next.js · Flutter · Electron · Supabase · PostgreSQL · Prisma · Flask · Docker</dd>
+      <dt class="mono">Vision</dt><dd>OpenCV · MediaPipe · YOLOv8 · PyTorch · Raspberry Pi</dd>
+      <dt class="mono">Work tools</dt><dd>Excel · ChatGPT</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2><span class="mono red">07</span>기타 경험</h2>
+    <div class="item">
+      <div class="row"><h3>매장 물류 · 외식 매장 아르바이트</h3><span class="mono">~ 2026.07</span></div>
+      <p class="sub">마트 주류 진열·재고 확인·발주 보조 / 외식 매장 주문 출고 관리</p>
+    </div>
+  </section>
+
+  <footer class="mono muted"><span>Seeing, building, refining.</span><span>Updated 2026.12</span></footer>
+</body>
+</html>

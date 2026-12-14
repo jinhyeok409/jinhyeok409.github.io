@@ -48,3 +48,11 @@ python3 -m http.server 5173
 ```
 
 Then open http://localhost:5173.
+
+## Resume PDF
+
+`assets/files/resume.pdf` is printed from `resume/resume.html`. After editing the HTML, regenerate it:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/assets/files/resume.pdf" "file://$PWD/resume/resume.html"
+```
