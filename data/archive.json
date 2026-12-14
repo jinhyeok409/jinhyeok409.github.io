@@ -1,7 +1,44 @@
 [
-  { "title": "Linux TCP 파일 전송", "desc": "TCP 소켓·스레드로 파일을 나눠 보내고 송신 작업 수에 따른 속도 비교", "year": "", "stack": "C / Linux", "url": null },
-  { "title": "컴퓨터 비전 실습", "desc": "충북대 컴퓨터 비전 강의 노트와 실습 코드", "year": "2025", "stack": "Jupyter", "url": "https://github.com/jinhyeok409/CBNU_computer_vision" },
-  { "title": "영상 처리 과제", "desc": "감마 보정, 명암 변환, 필터링 비교", "year": "2025", "stack": "OpenCV", "url": "https://github.com/jinhyeok409/computer_vision_HW-2" },
-  { "title": "Baekjoon", "desc": "코딩 테스트 문제 풀이", "year": "2024", "stack": "Algorithm", "url": "https://github.com/jinhyeok409/baekjoon" },
-  { "title": "Java 100", "desc": "Java 기초 문제 풀이", "year": "2023", "stack": "Java", "url": "https://github.com/jinhyeok409/CBNU_java100" }
+  {
+    "title": "Linux TCP 파일 전송",
+    "desc": "TCP 소켓·스레드로 파일을 나눠 보내고 송신 작업 수에 따른 속도 비교",
+    "year": "",
+    "stack": "C / Linux",
+    "url": null
+  },
+  {
+    "title": "컴퓨터 비전 실습",
+    "desc": "충북대 컴퓨터 비전 강의 노트와 실습 코드",
+    "year": "2025",
+    "stack": "Jupyter",
+    "url": "https://github.com/jinhyeok409/CBNU_computer_vision"
+  },
+  {
+    "title": "Futsal Mate",
+    "desc": "풋살 경기 일정을 정하고 참가 여부를 투표하는 Java 웹 서비스",
+    "year": "2023",
+    "stack": "Java / JSP",
+    "url": "https://github.com/jinhyeok409/CBNU_futsalmate"
+  },
+  {
+    "title": "영상 처리 과제",
+    "desc": "감마 보정, 명암 변환, 필터링 비교",
+    "year": "2025",
+    "stack": "OpenCV",
+    "url": "https://github.com/jinhyeok409/computer_vision_HW-2"
+  },
+  {
+    "title": "Baekjoon",
+    "desc": "코딩 테스트 문제 풀이",
+    "year": "2024",
+    "stack": "Algorithm",
+    "url": "https://github.com/jinhyeok409/baekjoon"
+  },
+  {
+    "title": "Java 100",
+    "desc": "Java 기초 문제 풀이",
+    "year": "2023",
+    "stack": "Java",
+    "url": "https://github.com/jinhyeok409/CBNU_java100"
+  }
 ]

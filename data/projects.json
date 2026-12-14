@@ -10,7 +10,10 @@
     "role": "업무 분석 · 규칙 정의 · 도구 제작",
     "featured": true,
     "category": "automation",
-    "stack": ["Excel", "ChatGPT"],
+    "stack": [
+      "Excel",
+      "ChatGPT"
+    ],
     "links": [],
     "overview": "KAIST 자연과학대학 행정 인턴으로 일하며 만든 강의실 예약 관리 도구입니다. 정규수업 한 건을 등록할 때마다 20~30칸을 손으로 채우던 방식을, 기간과 요일 조건을 한 번 입력하면 반복 일정이 채워지는 방식으로 바꿨습니다. 실제 업무에 쓰이고 있고, KAIST 행정 AI 공모전에서 우수상을 받았습니다.",
     "sections": [
@@ -54,11 +57,21 @@
     "year": "2026",
     "period": "2026.12 — 진행 중",
     "type": "Personal",
-    "role": "서비스 기획 · 설계 · 개발 검수",
+    "role": "기획 · 설계 · AI 협업 개발",
     "featured": true,
     "category": "web",
-    "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/Gongcheck" }],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/jinhyeok409/Gongcheck"
+      }
+    ],
     "overview": "공기업 준비생이 관심 직렬의 채용 공고를 찾고, 자격 인증과 준비 현황을 한곳에서 확인하는 웹 플랫폼입니다. 인증한 성과에 따라 캐릭터 '밍글'이 성장하고, 직렬별 랭크와 커뮤니티로 동기를 이어가도록 설계했습니다.",
     "sections": [
       {
@@ -96,10 +109,22 @@
     "role": "요구사항 정리 · 프런트엔드",
     "featured": true,
     "category": "vision",
-    "stack": ["React", "Electron", "Python", "MediaPipe", "PyTorch"],
+    "stack": [
+      "React",
+      "Electron",
+      "Python",
+      "MediaPipe",
+      "PyTorch"
+    ],
     "links": [
-      { "label": "App", "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-front" },
-      { "label": "Server", "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-back" }
+      {
+        "label": "App",
+        "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-front"
+      },
+      {
+        "label": "Server",
+        "url": "https://github.com/Kimchi-Bokeumbab/PoseCorrection-back"
+      }
     ],
     "overview": "사용자가 웹캠 앞에서 자신의 자세를 확인하고, 판별 결과에 맞는 교정 방법과 스트레칭 안내를 받을 수 있게 하는 데스크톱 앱입니다. MediaPipe와 PyTorch로 자세 라벨 9종을 다뤘습니다.",
     "sections": [
@@ -130,8 +155,18 @@
     "role": "영상 처리 · 감지 로직 · 서버 연동",
     "featured": true,
     "category": "vision",
-    "stack": ["Python", "OpenCV", "Raspberry Pi", "Flask"],
-    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/embed" }],
+    "stack": [
+      "Python",
+      "OpenCV",
+      "Raspberry Pi",
+      "Flask"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/jinhyeok409/embed"
+      }
+    ],
     "overview": "Raspberry Pi와 Coral Edge TPU 환경에서 자세 추정 결과를 활용해 낙상 징후를 감지하는 프로토타입입니다. 감지된 장면은 Flask 서버로 보내 확인할 수 있게 했고, 손동작으로 스마트 전구(Tapo L530)를 제어하는 기능도 함께 다뤘습니다.",
     "sections": [
       {
@@ -167,7 +202,11 @@
     "role": "데이터셋 구성 · 모델 학습 · 평가",
     "featured": false,
     "category": "vision",
-    "stack": ["Python", "YOLOv8", "OpenCV"],
+    "stack": [
+      "Python",
+      "YOLOv8",
+      "OpenCV"
+    ],
     "links": [],
     "overview": "손 이미지 데이터셋으로 YOLOv8 모델을 학습시켜, 영상 속 손 모양을 찾아 가위·바위·보를 구분하도록 만들었습니다. 웹캠으로 실시간 추론까지 연결했습니다.",
     "sections": [
@@ -198,8 +237,16 @@
     "role": "Flutter 프런트엔드 · 채팅",
     "featured": false,
     "category": "app",
-    "stack": ["Flutter", "Dart"],
-    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_tripset" }],
+    "stack": [
+      "Flutter",
+      "Dart"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/jinhyeok409/CBNU_tripset"
+      }
+    ],
     "overview": "여행 일정 관리와 커뮤니티 기능을 갖춘 모바일 앱 'TRIPSET.'의 Flutter 프런트엔드입니다. 채팅방 목록과 대화 화면을 맡았습니다.",
     "sections": [
       {
@@ -229,8 +276,19 @@
     "role": "풀스택 개발",
     "featured": false,
     "category": "web",
-    "stack": ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "React Query"],
-    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/Taskflow" }],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "React Query"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/jinhyeok409/Taskflow"
+      }
+    ],
     "overview": "프런트엔드, 백엔드, DB, 인증, 배포까지 직접 구현한 칸반 방식의 프로젝트 관리 웹앱입니다.",
     "sections": [
       {
@@ -240,27 +298,6 @@
           "Prisma로 User·Board 데이터 모델 설계와 마이그레이션",
           "REST API(/api/boards)와 React Query 기반 서버 상태 관리"
         ]
-      }
-    ]
-  },
-  {
-    "id": "futsalmate",
-    "title": "Futsal Mate",
-    "titleKo": "풋살 경기 관리",
-    "summary": "경기 일정을 정하고 참가 여부를 투표하는 Java 웹 서비스",
-    "year": "2023",
-    "period": "2023.10 — 2023.12",
-    "type": "Team",
-    "role": "[확인 필요] 담당 역할",
-    "featured": false,
-    "category": "web",
-    "stack": ["Java", "JSP", "HTML/CSS"],
-    "links": [{ "label": "GitHub", "url": "https://github.com/jinhyeok409/CBNU_futsalmate" }],
-    "overview": "풋살 경기 일정을 등록하고 참가 여부를 투표로 모으는 웹 서비스입니다.",
-    "sections": [
-      {
-        "title": "What I did",
-        "body": ["[확인 필요] 담당 기능을 입력해 주세요."]
       }
     ]
   }
