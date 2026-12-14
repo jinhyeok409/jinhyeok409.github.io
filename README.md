@@ -33,6 +33,9 @@ Everything on the site comes from `data/`. No HTML changes are needed to add con
 - Profile photo: put the image in `assets/img/` and set `about.photo` to e.g. `"assets/img/profile.jpg"`.
 - Resume PDF: put it in `assets/files/` and set `resumePdf` to e.g. `"assets/files/resume.pdf"`.
 - Project with no public link: `linkNote` sets the text shown instead (default "공개 링크 없음").
+- Project detail sections use the titles `Problem`, `Approach`, `Challenge`, `Result`, in that order.
+- `metrics`: `[{"value": "94.9%", "label": "mAP50"}]` shows big result numbers under the overview.
+- `demo`: `"booking"` loads `assets/js/demo-booking.js` into a Try it block.
 - Project cover: add `"cover": "assets/img/<id>.jpg"` to the project.
 - Email: set `contact.email`.
 - Project `category` is used by the filters: `web`, `vision`, `app`. `type` is `Team` or `Personal`.

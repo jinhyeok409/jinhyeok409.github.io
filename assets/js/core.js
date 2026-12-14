@@ -126,7 +126,7 @@ export function initReveal(root = document) {
 }
 
 /* ----------------------------------------------------------------------- */
-/* Cursor label: elements with data-cursor="Label" show a red tag.         */
+/* Cursor label: elements with data-cursor="Label" show an accent tag.         */
 /* ----------------------------------------------------------------------- */
 
 export function initCursor() {

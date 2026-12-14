@@ -14,7 +14,7 @@ const main = document.getElementById("main");
 
 const sectionHead = (no, label, titleHtml) => `
   <div class="section-head" data-draw>
-    <span class="mono"><span class="red">(${pad(no, 3)})</span> ${label}</span>
+    <span class="mono"><span class="accent">(${pad(no, 3)})</span> ${label}</span>
     <h2 class="title-l">${lines(titleHtml)}</h2>
   </div>`;
 
@@ -22,7 +22,7 @@ const pageHead = ({ label, index, titleLines, sub, extra = "" }) => `
   <header class="page-head">
     <div class="wrap">
       <div class="page-head__meta">
-        <span class="mono"><span class="red">●</span> ${label}</span>
+        <span class="mono"><span class="accent">●</span> ${label}</span>
         <span class="mono muted">${index}</span>
       </div>
       <h1 class="title-xl">${lines(...titleLines)}</h1>
@@ -51,7 +51,7 @@ const cta = (no, href, label, titleHtml, cursor) => `
   <a class="cta" href="${href}" data-cursor="${cursor}">
     <div class="wrap">
       <div>
-        <span class="mono"><span class="red">(${pad(no, 3)})</span> ${label}</span>
+        <span class="mono"><span class="accent">(${pad(no, 3)})</span> ${label}</span>
         <div class="title-xl" style="margin-top:20px">${lines(titleHtml)}</div>
       </div>
       <span class="cta__arrow" aria-hidden="true">→</span>
@@ -75,7 +75,7 @@ const pages = {
       <section class="hero">
         <div class="wrap">
           <div class="hero__top" data-fade>
-            <span class="mono"><span class="red">(001)</span> Portfolio — ${new Date().getFullYear()}</span>
+            <span class="mono"><span class="accent">(001)</span> Portfolio — ${new Date().getFullYear()}</span>
             <span class="mono">${esc(profile.role)}</span>
           </div>
           <h1 class="hero__name display" aria-label="${esc(profile.name.en)}">
@@ -162,7 +162,7 @@ const pages = {
           <ul class="strengths">
             ${about.strengths.map((s, i) => `
               <li data-fade data-delay="${i * 120}">
-                <span class="mono red">${pad(i + 1)}</span>
+                <span class="mono accent">${pad(i + 1)}</span>
                 <h3>${esc(s.title)}<span class="light">${esc(s.ko)}</span></h3>
                 <p>${esc(s.desc)}</p>
               </li>`).join("")}
@@ -175,7 +175,7 @@ const pages = {
         <div class="wrap">
           ${sectionHead(3, "Episode", 'How I <span class="light">work</span>')}
           <div class="detail-overview" style="padding-bottom:0">
-            <span class="mono"><span class="red">●</span> ${esc(about.episode.title)}</span>
+            <span class="mono"><span class="accent">●</span> ${esc(about.episode.title)}</span>
             <p class="lead" data-fade>${esc(about.episode.body)}</p>
           </div>
         </div>
@@ -220,7 +220,7 @@ const pages = {
             ${archive.map((a, i) => `
               <li data-fade data-delay="${i * 60}">
                 <${a.url ? `a href="${esc(a.url)}" target="_blank" rel="noopener" data-cursor="GitHub ↗"` : "div"}>
-                  <span class="n mono red">${pad(i + 1)}</span>
+                  <span class="n mono accent">${pad(i + 1)}</span>
                   <span class="t">${esc(a.title)}</span>
                   <span class="d">${esc(a.desc)}</span>
                   <span class="s mono">${esc(a.stack)}</span>
@@ -295,14 +295,28 @@ const pages = {
         </figure>
 
         <div class="detail-overview">
-          <span class="mono"><span class="red">(001)</span> Overview</span>
+          <span class="mono"><span class="accent">(001)</span> Overview</span>
           <p class="lead" data-fade>${esc(p.overview)}</p>
         </div>
+
+        ${p.metrics?.length ? `
+          <dl class="metrics" style="--n:${p.metrics.length}">
+            ${p.metrics.map((m) => `<div data-fade><dt class="mono">${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join("")}
+          </dl>` : ""}
+
+        ${p.demo ? `
+          <section class="block detail-section demo-block">
+            <div class="block__label">
+              <span class="mono accent">(002)</span>
+              <h2>Try it</h2>
+            </div>
+            <div class="block__body" id="demo" data-demo="${esc(p.demo)}"></div>
+          </section>` : ""}
 
         ${p.sections.map((s, n) => `
           <section class="block detail-section">
             <div class="block__label">
-              <span class="mono red">(${pad(n + 2, 3)})</span>
+              <span class="mono accent">(${pad(n + (p.demo ? 3 : 2), 3)})</span>
               <h2>${esc(s.title)}</h2>
             </div>
             <div class="block__body">
@@ -321,6 +335,11 @@ const pages = {
           </a>
         </nav>
       </div>`;
+
+    if (p.demo) {
+      const { mount } = await import(`./demo-${p.demo}.js`);
+      mount(document.getElementById("demo"));
+    }
   },
 
   async resume(profile) {
@@ -336,7 +355,7 @@ const pages = {
     const block = (no, en, ko, body) => `
       <section class="block">
         <div class="block__label">
-          <span class="mono"><span class="red">(${pad(no, 3)})</span> ${ko}</span>
+          <span class="mono"><span class="accent">(${pad(no, 3)})</span> ${ko}</span>
           <h2>${en}</h2>
         </div>
         <div class="block__body">${body}</div>
@@ -350,7 +369,7 @@ const pages = {
       ${pageHead({
         label: "Resume",
         index: "03 / 04",
-        titleLines: ['Resume<span class="red">.</span>'],
+        titleLines: ['Resume<span class="accent">.</span>'],
         sub: "학력, 경력, 수상, 자격과 기술을 한눈에 볼 수 있도록 정리했습니다.",
         extra: `<div class="download" style="grid-column:7/13">${pdf}</div>`,
       })}
@@ -432,7 +451,7 @@ async function boot() {
   } catch (err) {
     console.error(err);
     main.innerHTML = `<div class="wrap" style="padding:80px 0">
-      <p class="mono red">Error</p>
+      <p class="mono accent">Error</p>
       <p style="margin-top:12px">콘텐츠를 불러오지 못했습니다. 로컬에서 볼 때는 파일을 직접 열지 말고 로컬 서버로 열어주세요.</p>
     </div>`;
   }

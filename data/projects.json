@@ -16,6 +16,21 @@
     ],
     "links": [],
     "overview": "KAIST 자연과학대학 행정 인턴으로 일하며 만든 강의실 예약 관리 도구입니다. 정규수업 한 건을 등록할 때마다 20~30칸을 손으로 채우던 방식을, 기간과 요일 조건을 한 번 입력하면 반복 일정이 채워지는 방식으로 바꿨습니다. 실제 업무에 쓰이고 있고, KAIST 행정 AI 공모전에서 우수상을 받았습니다.",
+    "metrics": [
+      {
+        "value": "30 → 1",
+        "label": "정규수업 1건 입력 (칸 → 줄)"
+      },
+      {
+        "value": "5~10분",
+        "label": "기존 1건 수기 등록 시간"
+      },
+      {
+        "value": "우수상",
+        "label": "KAIST 행정 AI 공모전 (2026.11)"
+      }
+    ],
+    "demo": "booking",
     "sections": [
       {
         "title": "Problem",
@@ -25,7 +40,7 @@
         ]
       },
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "담당자가 쓰던 엑셀을 바탕으로 반복 예약 규칙과 필요한 입력 항목을 정의",
           "ChatGPT를 활용해 날짜 자동 입력, 중복 사전 확인, 강의실·날짜별 시간 정렬 기능 구현",
@@ -82,7 +97,7 @@
         ]
       },
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "채용 공고, 자격 인증, 직렬별 랭크, 커뮤니티 기능을 기획",
           "대시보드, 내비게이션, 관리자 필터 구성과 캐릭터 '밍글'의 성장·보상 방향 설계",
@@ -128,9 +143,15 @@
       }
     ],
     "overview": "사용자가 웹캠 앞에서 자신의 자세를 확인하고, 판별 결과에 맞는 교정 방법과 스트레칭 안내를 받을 수 있게 하는 데스크톱 앱입니다. MediaPipe와 PyTorch로 자세 라벨 9종을 다뤘습니다.",
+    "metrics": [
+      {
+        "value": "9",
+        "label": "판별하는 자세 라벨 수"
+      }
+    ],
     "sections": [
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "요구사항과 유즈케이스 정리",
           "자세 판별 결과에 따른 스트레칭 추천·안내 화면 구현",
@@ -177,7 +198,7 @@
         ]
       },
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "Python·OpenCV로 카메라 영상을 처리하고 자세 추정 결과에서 어깨 좌표 추출",
           "감지된 이미지를 Flask 서버로 전송하는 흐름 연결",
@@ -210,9 +231,23 @@
     ],
     "links": [],
     "overview": "손 이미지 데이터셋으로 YOLOv8 모델을 학습시켜, 영상 속 손 모양을 찾아 가위·바위·보를 구분하도록 만들었습니다. 웹캠으로 실시간 추론까지 연결했습니다.",
+    "metrics": [
+      {
+        "value": "94.6%",
+        "label": "Precision"
+      },
+      {
+        "value": "92.2%",
+        "label": "Recall"
+      },
+      {
+        "value": "94.9%",
+        "label": "mAP50"
+      }
+    ],
     "sections": [
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "손 이미지 데이터셋 정리와 YOLOv8 모델 학습",
           "Precision, Recall, mAP 기준으로 모델 성능 평가",
@@ -251,7 +286,7 @@
     "overview": "여행 일정 관리와 커뮤니티 기능을 갖춘 모바일 앱 'TRIPSET.'의 Flutter 프런트엔드입니다. 채팅방 목록과 대화 화면을 맡았습니다.",
     "sections": [
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "채팅방 목록 화면과 채팅방 추가 버튼",
           "메시지 입력·전송 UI와 송신자·수신자별 말풍선",
@@ -293,7 +328,7 @@
     "overview": "프런트엔드, 백엔드, DB, 인증, 배포까지 직접 구현한 칸반 방식의 프로젝트 관리 웹앱입니다.",
     "sections": [
       {
-        "title": "What I did",
+        "title": "Approach",
         "body": [
           "Docker 기반 PostgreSQL 로컬 개발 환경 구성",
           "Prisma로 User·Board 데이터 모델 설계와 마이그레이션",
