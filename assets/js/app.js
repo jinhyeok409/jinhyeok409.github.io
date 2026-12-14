@@ -186,7 +186,7 @@ const pages = {
   async projects() {
     const [projects, archive] = await Promise.all([loadJSON("projects"), loadJSON("archive")]);
     const filters = [
-      ["all", "All"], ["featured", "Featured"], ["wip", "In progress"], ["web", "Web"], ["vision", "Vision"],
+      ["all", "All"], ["featured", "Featured"], ["wip", "In progress"], ["web", "Web"], ["vision", "Vision"], ["network", "Network"],
       ["app", "App"], ["automation", "Automation"], ["work", "Work"], ["team", "Team"], ["personal", "Personal"],
     ]
       .map(([key, label]) => [key, label, key === "all" ? projects.length : projects.filter((p) => tagsOf(p).split(" ").includes(key)).length])

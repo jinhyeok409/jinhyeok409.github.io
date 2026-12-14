@@ -11,7 +11,7 @@
   :root { --ink: #111; --red: #1f4e9e; --gray: #6b6b66; --hair: 0.5pt solid #c9c8c2; }
   html, body { background: #fff; }
   body {
-    width: 210mm; min-height: 297mm; padding: 14mm 15mm 12mm;
+    width: 210mm; min-height: 297mm; padding: 12mm 15mm 10mm;
     font-family: Pretendard, -apple-system, sans-serif; color: var(--ink);
     font-size: 8.6pt; line-height: 1.5; word-break: keep-all;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -28,12 +28,12 @@
   .photo { width: 24mm; height: 32mm; object-fit: cover; object-position: 50% 18%; display: block; }
   .contact { text-align: right; line-height: 1.75; text-transform: none; }
 
-  section { display: grid; grid-template-columns: 30mm 1fr; gap: 0 6mm; padding: 3.6mm 0 3.2mm; border-bottom: var(--hair); }
+  section { display: grid; grid-template-columns: 30mm 1fr; gap: 0 6mm; padding: 3mm 0 2.6mm; border-bottom: var(--hair); }
   section:last-of-type { border-bottom: 0; }
   section > h2 { font-size: 10pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   section > h2 .mono { display: block; font-weight: 400; margin-bottom: 1mm; }
 
-  .item + .item { margin-top: 2.6mm; }
+  .item + .item { margin-top: 2.1mm; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .row h3 { font-size: 9.6pt; font-weight: 700; letter-spacing: -0.01em; }
   .row h3 .light { font-weight: 300; color: var(--gray); margin-left: 3pt; font-size: 0.92em; }
@@ -109,6 +109,10 @@
       <div class="item">
         <div class="row"><h3>Fall Detection<span class="light">낙상 감지 · 제스처 조명 · 팀</span></h3><span class="mono">Python · OpenCV · Raspberry Pi · 2025</span></div>
         <p>어깨 좌표 변화가 여러 프레임에 이어지는지로 낙상 판정, 감지 이미지를 Flask 서버로 전송, 손동작 조명 제어</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Torrent Clone<span class="light">P2P 파일 전송 시스템 · 팀</span></h3><span class="mono">C · Linux · TCP · pthread · 2024</span></div>
+        <p>파일을 조각으로 나눠 여러 피어에게서 동시에 받는 토렌트 구현. 16바이트 조각 헤더 설계, 요청 범위 조각 송신 모듈·연결별 스레드 처리 담당</p>
       </div>
       <div class="item">
         <div class="row"><h3>Hand Sign Detector<span class="light">YOLOv8 가위바위보 인식 · 개인</span></h3><span class="mono">YOLOv8 · 2026</span></div>
