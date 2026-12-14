@@ -25,12 +25,18 @@
   <main class="stage desk-stage" id="stage"></main>
   <div class="veil" id="veil" aria-hidden="true"></div>
 
+  <div class="peek" id="peek" aria-hidden="true"></div>
   <p class="desk__hint" id="hint">클립보드를 눌러 집어 보세요 <span class="muted">· 1–4 키</span></p>
 
   <nav class="controls" id="controls" aria-label="서류 넘기기" hidden>
     <button type="button" id="prev" aria-label="이전 장">←</button>
     <span class="controls__info"><b id="count">01 / 01</b><span id="label">About</span></span>
     <button type="button" id="next" aria-label="다음 장">→</button>
+    <span class="controls__zoom" role="group" aria-label="확대">
+      <button type="button" id="zoom-out" aria-label="축소">−</button>
+      <output id="zoom-val" aria-live="polite">100%</output>
+      <button type="button" id="zoom-in" aria-label="확대">+</button>
+    </span>
     <button type="button" id="down" class="controls__focus">Put down ✕</button>
   </nav>
 
