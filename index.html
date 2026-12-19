@@ -40,7 +40,8 @@ nav.main a[aria-current]{border-color:var(--acc);color:var(--acc)}
 .hero{display:grid;grid-template-columns:1fr 240px;gap:40px;padding:40px 0;border-bottom:1px solid var(--hair)}
 .hero p{font-size:clamp(20px,2.2vw,28px);line-height:1.45;letter-spacing:-.02em;max-width:820px}
 .hero p strong{color:var(--acc);font-weight:700}
-.hero img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(1)}
+.hero img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(1);transition:filter .5s}
+.hero img:hover{filter:none}
 .facts{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
 .facts div{font-size:14px}.facts .mono{display:block;color:var(--gray)}
 .row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--hair)}
@@ -241,13 +242,13 @@ header .right{display:flex;align-items:center}
 <header><div class="wrap"><a class="logo" href="#/">JH.KIM<i></i></a><div class="right"><nav class="main" id="nav"></nav><a class="hcta" href="mailto:kjh122764@naver.com">연락하기</a></div></div></header>
 <main class="wrap" id="app"></main>
 <script type="module">
-import { load, esc, icon, usedIn, ph, POSTS, postBody, route } from "./assets/js/site.js";
-const { profile, resume, projects } = await load();
+import { load, esc, icon, usedIn, ph, postBody, showDate, route } from "./assets/js/site.js";
+const { profile, resume, projects, posts } = await load();
 const TABS = [["profile", "Profile"], ["log", "Log"], ["stack", "Stack"], ["projects", "Projects"]];
 const archive = await fetch("data/archive.json").then(r => r.json());
 const app = document.getElementById("app");
 const EMAIL = profile.contact.email;
-const FEED = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
+const FEED = [...posts].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const wip = p => p.status === "in-progress";
 const pad2 = n => String(n).padStart(2, "0");
 let tag = "전체";
@@ -332,7 +333,7 @@ const views = {
       if (!p) return views.log();
       const older = FEED[i + 1], newer = FEED[i - 1];
       app.innerHTML = `<article class="post"><a class="back" href="#/log">← LOG</a><h1>${esc(p.title)}</h1>
-        <div class="meta"><span>${p.date}</span><span>${esc(p.tag)}</span></div>
+        <div class="meta"><span>${showDate(p.date)}</span><span>${esc(p.tag)}</span></div>
         <div class="post-body">${postBody(p)}</div></article>
         <nav class="pager" style="max-width:720px;margin:0 auto 96px">${older ? `<a href="#/log/${older.id}"><span class="mono">← 이전 글</span><b style="font-size:22px">${esc(older.title)}</b></a>` : "<span></span>"}${
           newer ? `<a href="#/log/${newer.id}"><span class="mono">다음 글 →</span><b style="font-size:22px">${esc(newer.title)}</b></a>` : "<span></span>"}</nav>`;
@@ -344,8 +345,8 @@ const views = {
       `<div class="chips">${tags.map(t => `<button aria-pressed="${t === tag}" data-t="${t}">${t}</button>`).join("")}</div>
       <div class="grid">${list.map(p => `<a class="card" href="#/log/${p.id}">
         ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="" loading="lazy">` : `<div class="tcard"><span class="mono">${esc(p.tag)}</span><b>${esc(p.title)}</b></div>`}
-        <div class="meta"><span>${p.date}</span></div>
-        <h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></a>`).join("")}</div>`;
+        <div class="meta"><span>${showDate(p.date)}</span></div>
+        <h3>${esc(p.title)}</h3><p>${esc(p.summary || "")}</p></a>`).join("")}</div>`;
     app.querySelectorAll(".chips button").forEach(b => b.onclick = () => { tag = b.dataset.t; views.log(); });
   },
   projects(id, sub) {

@@ -10,7 +10,7 @@ index.html        The whole site, with hash routes:
 about.html, resume.html, contact.html, projects.html, project.html
                   Redirects from the old page addresses (project.html?id=<id> → #/projects/<id>)
 assets/css/site.css     Shared styles and the try-it demo styles (page styles live in index.html)
-assets/js/site.js       Data loading, tech icons, Log posts (POSTS), router
+assets/js/site.js       Data loading, tech icons, router
 assets/js/demo-*.js     Try-it demos, loaded by a project's "demo" field
 assets/img/        Profile photo, project covers
 assets/files/      Resume PDF
@@ -19,13 +19,14 @@ data/*.json        All content
 
 ## Editing content
 
-Profile, projects and resume come from `data/`. Log posts are the `POSTS` list in `assets/js/site.js`.
+Everything on the site comes from `data/`. Log posts are in `data/posts.json`; write them in the browser with [Pages CMS](https://app.pagescms.org) (settings in `.pages.yml`, uploaded photos go to `assets/img/log/`).
 
 | File | What it holds |
 |---|---|
 | `profile.json` | Name, tagline, intro, strengths, contact, photo and resume PDF paths |
 | `projects.json` | Projects. Add an object to add a project and its detail page. `featured: true` puts it on Home |
 | `resume.json` | Education, experience, certifications, skills |
+| `posts.json` | Log posts: id, title, date, tag, summary, cover, body (HTML) |
 | `archive.json` | Class work and practice repos |
 
 - Profile photo: put the image in `assets/img/` and set `about.photo` to e.g. `"assets/img/profile.jpg"`.

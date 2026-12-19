@@ -29,7 +29,7 @@
     }
   ],
   "certifications": [
-    { "title": "정보처리기사", "sub": "Engineer Information Processing · 한국산업인력공단", "period": "" },
+    { "title": "정보처리기사", "sub": "Engineer Information Processing · 한국산업인력공단", "period": "2026.12" },
     { "title": "SQLD", "sub": "SQL Developer · 한국데이터산업진흥원", "period": "2026.06" },
     { "title": "ADsP", "sub": "Advanced Data Analytics Semi-Professional · 한국데이터산업진흥원", "period": "2026.06" },
     { "title": "빅데이터분석기사", "sub": "Engineer Big Data Analysis · 한국데이터산업진흥원", "period": "필기 합격" },

@@ -1,0 +1,44 @@
+# Pages CMS (https://app.pagescms.org): edit Log posts in the browser.
+# Saving a post commits data/posts.json (and any uploaded image) to main, and GitHub Pages redeploys.
+media:
+  input: assets/img/log
+  output: /assets/img/log
+
+content:
+  - name: posts
+    label: Log 글
+    type: file
+    path: data/posts.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: 주소 (영문 소문자·숫자·하이픈, 예 my-first-post)
+        type: string
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 날짜
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: tag
+        label: 분류
+        type: select
+        options:
+          values: [개발 일지, 업무 개선, 수상, 자격증]
+      - name: summary
+        label: 목록에 보일 한두 줄 요약
+        type: text
+      - name: cover
+        label: 대표 사진 (없으면 제목 카드로 보입니다)
+        type: image
+      - name: body
+        label: 본문
+        type: rich-text
+        options:
+          format: html
