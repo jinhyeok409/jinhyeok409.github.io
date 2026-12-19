@@ -5,15 +5,13 @@ Minimal, right-angled, bold/light portfolio. Plain HTML/CSS/JS, deployed with Gi
 ## Structure
 
 ```
-index.html        Home (hero + selected projects + about teaser)
-about.html        About
-projects.html     Project index + archive (with filters)
-project.html      Project detail — project.html?id=<project id>
-resume.html       Education, experience, certifications, skills
-contact.html      Contact
-assets/css/style.css
-assets/js/core.js  Header, footer, data loading, motion, cursor label
-assets/js/app.js   Page renderers
+index.html        The whole site, with hash routes:
+                  #/profile, #/log, #/log/<post id>, #/stack, #/projects, #/projects/<id>, #/projects/<id>/try
+about.html, resume.html, contact.html, projects.html, project.html
+                  Redirects from the old page addresses (project.html?id=<id> → #/projects/<id>)
+assets/css/site.css     Shared styles and the try-it demo styles (page styles live in index.html)
+assets/js/site.js       Data loading, tech icons, Log posts (POSTS), router
+assets/js/demo-*.js     Try-it demos, loaded by a project's "demo" field
 assets/img/        Profile photo, project covers
 assets/files/      Resume PDF
 data/*.json        All content
@@ -21,7 +19,7 @@ data/*.json        All content
 
 ## Editing content
 
-Everything on the site comes from `data/`. No HTML changes are needed to add content.
+Profile, projects and resume come from `data/`. Log posts are the `POSTS` list in `assets/js/site.js`.
 
 | File | What it holds |
 |---|---|

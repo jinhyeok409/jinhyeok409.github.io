@@ -3,7 +3,7 @@
    period + weekdays -> every class date, and a conflict check before booking.
    The existing bookings below are sample data. */
 
-import { esc } from "./core.js";
+import { esc } from "./site.js";
 
 const ROOMS = ["강의실 101", "강의실 102", "강의실 201"];
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -48,12 +48,14 @@ export function mount(el) {
           <span style="display:flex;gap:6px;align-items:center"><input type="time" name="start" value="10:30"><span class="muted">–</span><input type="time" name="end" value="11:45"></span></label>
       </div>
       <div class="demo__compare" aria-live="polite"></div>
+      <div class="demo__bar"></div>
       <div class="demo__list"></div>
       <p class="demo__note">실제 엑셀 도구의 핵심 규칙(기간·요일 → 날짜 자동 생성, 등록 전 중복 확인)을 웹으로 단순화한 데모입니다. 기존 예약은 예시 데이터입니다.</p>
     </div>`;
 
   const q = (s) => el.querySelector(s);
   const days = new Set([1, 3]);
+  let onlyClash = false;
 
   const update = () => {
     const v = {
@@ -67,11 +69,22 @@ export function mount(el) {
     const valid = v.from && v.to && v.start && v.end && toUTC(v.from) <= toUTC(v.to) && mins(v.start) < mins(v.end);
     const rows = valid ? generate(v) : [];
     const clashes = rows.filter((r) => r.clash).length;
+    if (!clashes) onlyClash = false;
+    const shown = rows.map((r, i) => ({ ...r, n: i + 1 })).filter((r) => !onlyClash || r.clash);
 
     q(".demo__compare").innerHTML = `
       <div><span class="mono">Before — 수기 입력</span><b>${rows.length}<span class="light">칸</span></b><small>날짜마다 한 칸씩 옮겨 적기</small></div>
       <div><span class="mono">After — 조건 입력</span><b>1<span class="light">줄</span></b><small>기간 · 요일 · 시간만 입력</small></div>
-      <div class="${clashes ? "is-warn" : ""}"><span class="mono">Conflict check</span><b>${clashes}<span class="light">건</span></b><small>${clashes ? "등록 전에 겹치는 예약 발견" : "겹치는 예약 없음 · 바로 등록 가능"}</small></div>`;
+      ${clashes
+        ? `<button type="button" class="is-warn demo__jump" data-only="true"><span class="mono">Conflict check</span><b>${clashes}<span class="light">건</span></b><small>등록 전에 겹치는 예약 발견 · <u>눌러서 충돌만 보기</u></small></button>`
+        : `<div><span class="mono">Conflict check</span><b>0<span class="light">건</span></b><small>겹치는 예약 없음 · 바로 등록 가능</small></div>`}`;
+
+    q(".demo__bar").innerHTML = valid && rows.length ? `
+      <span>전체 <b>${rows.length}</b>건${clashes ? ` · 충돌 <b class="warn">${clashes}</b>건` : ""}</span>
+      <span class="demo__filter" role="group" aria-label="표시할 날짜">
+        <button type="button" data-only="false" aria-pressed="${!onlyClash}">전체</button>
+        <button type="button" data-only="true" aria-pressed="${onlyClash}"${clashes ? "" : " disabled"}>충돌만 보기${clashes ? ` ${clashes}` : ""}</button>
+      </span>` : "";
 
     q(".demo__list").innerHTML = !valid
       ? `<p class="demo__note" style="border:0">기간과 시간을 확인해 주세요. 시작이 끝보다 앞서야 합니다.</p>`
@@ -79,9 +92,9 @@ export function mount(el) {
         ? `<p class="demo__note" style="border:0">선택한 기간에 해당 요일이 없습니다.</p>`
         : `<table>
             <thead><tr><th class="mono">No.</th><th>날짜</th><th>강의실</th><th>시간</th><th>상태</th></tr></thead>
-            <tbody>${rows.map((r, i) => `
+            <tbody>${shown.map((r) => `
               <tr class="${r.clash ? "is-conflict" : ""}">
-                <td>${String(i + 1).padStart(2, "0")}</td>
+                <td>${String(r.n).padStart(2, "0")}</td>
                 <td>${fmt(r.t)} (${DAYS[r.day]})</td>
                 <td>${esc(v.room)}</td>
                 <td>${v.start}–${v.end}</td>
@@ -90,6 +103,14 @@ export function mount(el) {
           </table>`;
   };
 
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-only]");
+    if (!b || b.disabled) return;
+    onlyClash = b.dataset.only === "true";
+    update();
+    q(".demo__list").scrollTop = 0;
+    if (onlyClash) q(".demo__bar").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
   el.addEventListener("input", update);
   el.addEventListener("change", update);
   el.querySelectorAll(".demo__days button").forEach((b) =>
