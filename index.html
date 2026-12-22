@@ -254,9 +254,8 @@ const pad2 = n => String(n).padStart(2, "0");
 let tag = "전체";
 
 // ---- Presentation and content added on top of projects.json (would move into the data) ----
-const RAW = "https://raw.githubusercontent.com/Kimchi-Bokeumbab/PoseCorrection-back/main/img/";
-const SHOT_GOOD = RAW + "%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202025-04-02%20%EC%98%A4%ED%9B%84%201.30.52.png";
-const SHOT_BAD = RAW + "%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202025-04-02%20%EC%98%A4%ED%9B%84%201.31.01.png";
+const SHOT_GOOD = "/assets/img/log/posecorrection-good.jpg";
+const SHOT_BAD = "/assets/img/log/posecorrection-bad.jpg";
 const METRIC_HTML = { "classroom-booking": { 0: `30<span class="u">칸</span> → 1<span class="u">줄</span>` } };
 // Add an "after" note here once the new registration time is measured, e.g. { 1: "개선 후 ○분" }.
 const METRIC_TODO = {};

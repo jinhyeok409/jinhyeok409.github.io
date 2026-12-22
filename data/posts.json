@@ -45,6 +45,7 @@
     "date": "2025-04-02",
     "tag": "개발 일지",
     "summary": "웹캠 영상에서 얼굴과 어깨 관절을 잡아, 바른 자세와 나쁜 자세를 화면에서 바로 구분해 본 첫 프로토타입.",
-    "body": "<p>PoseCorrection의 첫 프로토타입입니다. MediaPipe로 눈·코·귀·어깨 위치를 잡고, 어깨선과 얼굴 기울기를 화면 위에 선으로 그렸습니다.</p>\n<figure><img src=\"https://raw.githubusercontent.com/Kimchi-Bokeumbab/PoseCorrection-back/main/img/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202025-04-02%20%EC%98%A4%ED%9B%84%201.30.52.png\" alt=\"바른 자세로 판정된 화면\"><figcaption>바른 자세로 판정된 화면</figcaption></figure>\n<p>자세가 무너지면 화면 전체에 빨간 경고가 덮이도록 했습니다.</p>\n<figure><img src=\"https://raw.githubusercontent.com/Kimchi-Bokeumbab/PoseCorrection-back/main/img/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202025-04-02%20%EC%98%A4%ED%9B%84%201.31.01.png\" alt=\"나쁜 자세로 판정되어 경고가 표시된 화면\"><figcaption>나쁜 자세로 판정되어 경고가 표시된 화면</figcaption></figure>"
+    "cover": "/assets/img/log/posecorrection-good.jpg",
+    "body": "<p>PoseCorrection의 첫 프로토타입입니다. MediaPipe로 눈·코·귀·어깨 위치를 잡고, 어깨선과 얼굴 기울기를 화면 위에 선으로 그렸습니다.</p>\n<figure><img src=\"/assets/img/log/posecorrection-good.jpg\" alt=\"바른 자세로 판정된 화면\"><figcaption>바른 자세로 판정된 화면</figcaption></figure>\n<p>자세가 무너지면 화면 전체에 빨간 경고가 덮이도록 했습니다.</p>\n<figure><img src=\"/assets/img/log/posecorrection-bad.jpg\" alt=\"나쁜 자세로 판정되어 경고가 표시된 화면\"><figcaption>나쁜 자세로 판정되어 경고가 표시된 화면</figcaption></figure>"
   }
 ]
