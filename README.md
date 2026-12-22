@@ -12,6 +12,7 @@ about.html, resume.html, contact.html, projects.html, project.html
 assets/css/site.css     Shared styles and the try-it demo styles (page styles live in index.html)
 assets/js/site.js       Data loading, tech icons, router
 assets/js/demo-*.js     Try-it demos, loaded by a project's "demo" field
+assets/js/figures.js    One small drawing per project (keyed by project id) and project diagrams
 assets/img/        Profile photo, project covers
 assets/files/      Resume PDF
 data/*.json        All content

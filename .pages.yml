@@ -31,11 +31,26 @@ content:
         type: select
         options:
           values: [개발 일지, 업무 개선, 수상, 자격증]
+      - name: project
+        label: 관련 프로젝트 (고르면 글과 프로젝트가 서로 연결됩니다)
+        type: select
+        options:
+          values:
+            - { value: classroom-booking, label: Booking Ledger }
+            - { value: posecorrection, label: PoseCorrection }
+            - { value: fall-detection, label: Fall Detection }
+            - { value: gongspec, label: Gongspec }
+            - { value: gongcheck, label: Gongcheck }
+            - { value: taskflow, label: Taskflow }
+            - { value: torrent-clone, label: Torrent Clone }
+            - { value: yolo-rps, label: Hand Sign Detector }
+            - { value: tripset, label: Tripset }
+            - { value: futsal-mate, label: Futsal Mate }
       - name: summary
         label: 목록에 보일 한두 줄 요약
         type: text
       - name: cover
-        label: 대표 사진 (없으면 제목 카드로 보입니다)
+        label: 대표 사진 (없으면 관련 프로젝트 그림이나 날짜로 보입니다)
         type: image
       - name: body
         label: 본문

@@ -63,7 +63,8 @@
         ]
       }
     ],
-    "linkNote": "비공개 · 업무용"
+    "linkNote": "비공개 · 업무용",
+    "tryIntro": "요일이나 기간을 바꿔 보세요. 날짜가 자동으로 채워지고, 기존 예약과 겹치는 날은 등록 전에 걸러집니다. 충돌 건수를 누르면 겹치는 날짜만 볼 수 있습니다."
   },
   {
     "id": "posecorrection",
@@ -73,7 +74,7 @@
     "year": "2025",
     "period": "2025.03 — 2025.10",
     "type": "Team",
-    "role": "요구사항 정리 · 프런트엔드",
+    "role": "요구사항 정리 · 자세 데이터 수집 · 앱 화면 구조와 카메라 연동",
     "featured": true,
     "category": "vision",
     "stack": [
@@ -97,25 +98,69 @@
     "metrics": [
       {
         "value": "9",
-        "label": "판별하는 자세 라벨 수"
+        "label": "최종 앱이 판별하는 자세 라벨"
+      },
+      {
+        "value": "약 1,000",
+        "label": "직접 수집한 자세 데이터 (5종 × 약 200건)"
+      },
+      {
+        "value": "98%",
+        "label": "프로토타입 테스트 정확도 (300건)"
       }
     ],
     "sections": [
-      {
-        "title": "Approach",
-        "body": [
-          "요구사항과 유즈케이스 정리",
-          "자세 판별 결과에 따른 스트레칭 추천·안내 화면 구현",
-          "앱 사용 방법을 알려주는 도움말 화면 구현"
-        ]
-      },
       {
         "title": "Challenge",
         "body": [
           "카메라 확인 단계와 기준 자세를 캡처하는 단계에서 화면에 무엇을 보여줄지 구분해야 했습니다. 카메라 미리보기와 MediaPipe 스켈레톤 표시를 단계별로 나누는 방식을 검토했습니다."
         ]
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "src": "/assets/img/log/posecorrection-good.jpg",
+        "caption": "프로토타입 · 바른 자세로 판정된 화면 (2025.04)"
+      },
+      {
+        "src": "/assets/img/log/posecorrection-bad.jpg",
+        "caption": "프로토타입 · 나쁜 자세로 판정되어 화면 전체에 경고 표시"
+      }
+    ],
+    "mine": [
+      [
+        "앱 화면 구조",
+        "로그인 → 온보딩(기준 자세 캡처) → 실시간 분석 · 스트레칭 · 기록 시각화로 이어지는 앱의 첫 구조를 React · TypeScript로 구현"
+      ],
+      [
+        "카메라 연동",
+        "MediaPipe 포즈 결과를 받는 스트림 훅(usePoseStream), 영상 위에 관절을 그리는 오버레이(PoseOverlay), Electron 메인 프로세스 설정"
+      ],
+      [
+        "데이터 수집",
+        "웹캠 관절 좌표를 자세 라벨과 함께 CSV로 저장하는 수집 스크립트를 만들고, 바른 자세 · 거북목 · 머리 기울임 · 뒤로 기댐 · 어깨 기울임을 약 200건씩 직접 수집"
+      ],
+      [
+        "요구사항",
+        "요구사항과 유즈케이스 정리"
+      ]
+    ],
+    "evidence": [
+      [
+        "앱 레포 내 커밋",
+        "https://github.com/Kimchi-Bokeumbab/PoseCorrection-front/commits?author=jinhyeok409"
+      ],
+      [
+        "서버 레포 내 커밋",
+        "https://github.com/Kimchi-Bokeumbab/PoseCorrection-back/commits?author=jinhyeok409"
+      ]
+    ],
+    "verify": {
+      "big": "98%",
+      "sub": "Accuracy · F1 0.98",
+      "text": "프로토타입 노트북에서 관절 좌표 데이터 1,499건(눈 · 코 · 귀 · 어깨 7개 부위)으로 랜덤 포레스트 분류기를 학습하고, 학습에 쓰지 않은 300건으로 평가했습니다.",
+      "caveat": "같은 사람의 연속 프레임을 무작위로 나눠 평가한 결과라, 처음 보는 사람이나 다른 조명 · 카메라에서는 정확도가 더 낮을 수 있습니다."
+    }
   },
   {
     "id": "fall-detection",
@@ -125,7 +170,7 @@
     "year": "2025",
     "period": "2025.03 — 2025.06",
     "type": "Team",
-    "role": "영상 처리 · 감지 로직 · 서버 연동",
+    "role": "첫 낙상 감지기 · 손동작 분류 · 로그 서버",
     "featured": true,
     "category": "vision",
     "stack": [
@@ -140,7 +185,7 @@
         "url": "https://github.com/jinhyeok409/embed"
       }
     ],
-    "overview": "Raspberry Pi와 Coral Edge TPU 환경에서 자세 추정 결과를 활용해 낙상 징후를 감지하는 프로토타입입니다. 감지된 장면은 Flask 서버로 보내 확인할 수 있게 했고, 손동작으로 스마트 전구(Tapo L530)를 제어하는 기능도 함께 다뤘습니다.",
+    "overview": "카메라 영상에서 사람의 자세를 추정해 낙상 징후를 감지하는 2인 팀 프로젝트입니다. 노트북에서 MediaPipe로 첫 버전을 만든 뒤, Raspberry Pi와 Coral Edge TPU에서 도는 버전으로 옮겼습니다. 감지 기록을 사진과 함께 보는 웹 페이지와, 손동작으로 스마트 전구(Tapo L530)를 제어하는 기능도 함께 다뤘습니다.",
     "sections": [
       {
         "title": "Problem",
@@ -151,17 +196,54 @@
       {
         "title": "Approach",
         "body": [
-          "Python·OpenCV로 카메라 영상을 처리하고 자세 추정 결과에서 어깨 좌표 추출",
-          "감지된 이미지를 Flask 서버로 전송하는 흐름 연결",
-          "손 제스처로 스마트 조명을 켜고 끄는 제어 기능"
+          "노트북의 MediaPipe 버전으로 어깨 높이만으로 낙상을 구분할 수 있는지 먼저 확인",
+          "Raspberry Pi + Coral Edge TPU로 옮기며 PoseNet 추론으로 교체 (팀원 담당)",
+          "손동작 분류와 전구 제어를 각각 만든 뒤 하나의 프로토타입으로 연결 (팀 작업)"
         ]
       },
       {
         "title": "Challenge",
         "body": [
-          "순간적인 움직임과 실제 낙상을 구분해야 했습니다. 어깨 좌표의 변화가 여러 프레임에 걸쳐 이어지는지 확인하는 조건을 넣어 오탐을 줄였습니다."
+          "앞 프레임하고만 비교하면 순간적인 흔들림과 실제 낙상을 구분하기 어렵습니다. 최종 버전은 최근 10프레임의 처음과 끝을 비교해 짧은 떨림과 이어지는 하강을 구분합니다.",
+          "같은 낙상이 여러 번 저장되지 않도록 한 번 감지하면 5초 동안은 다시 저장하지 않습니다."
         ]
       }
+    ],
+    "demo": "fall",
+    "tryIntro": "움직임을 골라 보세요. 어깨 높이가 짧은 시간에 크게 내려갈 때만 낙상으로 판정합니다. 천천히 앉으면 같은 높이까지 내려가도 걸리지 않습니다.",
+    "metrics": [
+      {
+        "value": "10프레임",
+        "label": "어깨 높이를 비교하는 구간"
+      },
+      {
+        "value": "50px",
+        "label": "낙상으로 보는 하강 기준"
+      },
+      {
+        "value": "5초",
+        "label": "같은 낙상을 다시 저장하지 않는 간격"
+      }
+    ],
+    "mine": [
+      [
+        "첫 낙상 감지기",
+        "MediaPipe Pose로 양쪽 어깨의 평균 높이를 구하고, 앞 프레임보다 50px 넘게 내려간 횟수가 10번 쌓이면 시각을 기록하고 화면을 붉게 바꾸는 버전 구현"
+      ],
+      [
+        "로그 서버",
+        "감지 시각과 사진을 받아 SQLite에 저장하고, 최신순으로 보여주는 Flask 서버와 페이지 구현"
+      ],
+      [
+        "손동작 분류",
+        "손가락 관절의 각도로 주먹 · V · 손바닥 · 엄지척을 구분하는 분류기와, 전구의 전원 · 밝기 · 색을 바꾸는 제어 코드 구현"
+      ]
+    ],
+    "evidence": [
+      [
+        "내 커밋",
+        "https://github.com/jinhyeok409/embed/commits?author=jinhyeok409"
+      ]
     ]
   },
   {
@@ -290,7 +372,7 @@
     "id": "taskflow",
     "title": "Taskflow",
     "titleKo": "칸반 프로젝트 관리",
-    "summary": "Trello 스타일의 칸반 기반 풀스택 할 일 관리 웹앱",
+    "summary": "보드 · 컬럼 · 카드로 일을 나누고 라벨 · 마감일 · 체크리스트로 관리하는 풀스택 칸반 웹앱",
     "year": "2026",
     "period": "2026.02 — 진행 중",
     "type": "Personal",
@@ -303,17 +385,27 @@
       "TypeScript",
       "Prisma",
       "PostgreSQL",
-      "React Query"
+      "React Query",
+      "Docker"
     ],
     "links": [],
-    "overview": "프런트엔드, 백엔드, DB, 인증, 배포까지 직접 구현한 칸반 방식의 프로젝트 관리 웹앱입니다.",
+    "overview": "화면, API, 데이터베이스, 인증까지 혼자 만들고 있는 칸반 방식의 할 일 관리 웹앱입니다. 보드 생성에서 시작해 드래그 정렬, 라벨, 마감일, 체크리스트, 보관함, 검색 필터까지 기능을 넓혀 왔습니다.",
     "sections": [
       {
         "title": "Approach",
         "body": [
-          "Docker 기반 PostgreSQL 로컬 개발 환경 구성",
-          "Prisma로 User·Board 데이터 모델 설계와 마이그레이션",
-          "REST API(/api/boards)와 React Query 기반 서버 상태 관리"
+          "User · Board · Column · Card · Label · ChecklistItem 데이터 모델을 Prisma로 설계하고 마이그레이션으로 관리",
+          "이메일 로그인과 회원가입 구현, 비밀번호는 bcrypt로 해시해 저장",
+          "dnd-kit으로 드래그 화면을 만들고, React Query로 서버 데이터를 다시 불러와 맞춤",
+          "라벨 · 완료 여부 · 마감일(지남, 3일 이내) · 검색어를 함께 거는 필터 구현",
+          "Docker로 PostgreSQL 로컬 개발 환경 구성"
+        ]
+      },
+      {
+        "title": "Challenge",
+        "body": [
+          "컬럼 순서를 바꾸면 뒤의 순서 번호도 모두 바뀝니다. 중간에 실패해 순서가 섞이지 않도록 전체 번호를 한 트랜잭션에서 다시 매겼습니다.",
+          "남의 보드 주소로 요청하면 권한 없음(403) 대신 찾을 수 없음(404)으로 답해, 그 보드가 있다는 사실도 드러나지 않게 했습니다."
         ]
       }
     ],
@@ -351,21 +443,33 @@
         ]
       },
       {
-        "title": "Approach",
-        "body": [
-          "조각마다 인덱스(8바이트)와 크기(8바이트)로 된 16바이트 고정 헤더를 붙이는 전송 형식을 설계하고, 별도 송신·수신 테스트 프로그램으로 먼저 검증",
-          "요청받은 시작~끝 인덱스의 조각만 골라 보내는 송신 모듈(send_pieces) 구현",
-          "연결마다 스레드를 만들어 여러 피어의 요청을 동시에 처리하고, 공유하는 업로드 진행 상황은 뮤텍스로 보호",
-          "트래커의 포트 번호 관리 방식이 바뀐 뒤 클라이언트 쪽 연결 로직 수정"
-        ]
-      },
-      {
         "title": "Challenge",
         "body": [
           "TCP는 메시지 경계가 없어, 받는 쪽이 조각이 어디서 끝나고 몇 번째 조각인지 알 수 없었습니다. 조각 앞에 고정 크기 헤더를 두어 인덱스와 길이를 먼저 읽고, 순서와 상관없이 파일의 제자리에 배치할 수 있게 했습니다."
         ]
       }
-    ]
+    ],
+    "mine": [
+      [
+        "조각 전송 형식",
+        "조각마다 인덱스 8바이트와 크기 8바이트를 앞에 붙이는 16바이트 고정 헤더 설계, 별도 송신 · 수신 테스트 프로그램으로 먼저 검증"
+      ],
+      [
+        "송신 모듈",
+        "요청받은 시작~끝 인덱스의 조각만 골라 보내는 send_pieces 구현, 연결마다 스레드를 만들어 여러 피어에게 동시에 전송"
+      ],
+      [
+        "클라이언트 연결",
+        "트래커의 포트 번호 관리 방식이 바뀐 뒤 클라이언트 쪽 연결 로직 수정"
+      ]
+    ],
+    "evidence": [
+      [
+        "내 커밋",
+        "https://github.com/Jeong-Je/torrent-clone/commits?author=jinhyeok409"
+      ]
+    ],
+    "diagram": "torrent-header"
   },
   {
     "id": "yolo-rps",
@@ -420,11 +524,11 @@
     "id": "tripset",
     "title": "Tripset",
     "titleKo": "여행 커뮤니티 앱",
-    "summary": "여행 일정과 이야기를 나누는 앱의 Flutter 채팅 화면",
+    "summary": "여행 이야기와 일정을 나누는 앱의 Flutter 화면",
     "year": "2024",
     "period": "2024.04 — 2024.06",
     "type": "Team",
-    "role": "Flutter 프런트엔드 · 채팅",
+    "role": "Flutter 프런트엔드 · 회원 · 게시글",
     "featured": false,
     "category": "app",
     "stack": [
@@ -437,22 +541,81 @@
         "url": "https://github.com/jinhyeok409/CBNU_tripset"
       }
     ],
-    "overview": "여행 일정 관리와 커뮤니티 기능을 갖춘 모바일 앱 'TRIPSET.'의 Flutter 프런트엔드입니다. 채팅방 목록과 대화 화면을 맡았습니다.",
+    "overview": "여행 일정 관리와 커뮤니티 기능을 갖춘 모바일 앱 'TRIPSET.'의 Flutter 프런트엔드입니다. 로그인과 회원가입, 게시글 작성과 상세 화면을 맡았고, 채팅 화면의 첫 버전도 만들었습니다.",
     "sections": [
-      {
-        "title": "Approach",
-        "body": [
-          "채팅방 목록 화면과 채팅방 추가 버튼",
-          "메시지 입력·전송 UI와 송신자·수신자별 말풍선",
-          "새 메시지가 오면 최신 메시지로 자동 스크롤"
-        ]
-      },
       {
         "title": "Challenge",
         "body": [
           "채팅방 목록 API를 연동하는 과정에서 403 응답과 한글 표시 문제를 다뤘습니다."
         ]
       }
+    ],
+    "mine": [
+      [
+        "게시글 상세",
+        "글 불러오기와 삭제, 좋아요, 댓글 작성 · 삭제 · 좋아요를 서버 API와 연결"
+      ],
+      [
+        "게시글 작성",
+        "글을 쓰고 서버로 보내는 화면 구현"
+      ],
+      [
+        "로그인 · 회원가입",
+        "로그인하면 받은 토큰을 기기의 보안 저장소에 보관하고 이후 요청에 사용"
+      ],
+      [
+        "채팅 첫 버전",
+        "채팅방 목록과 보낸 사람 · 받는 사람별 말풍선 화면"
+      ]
+    ],
+    "evidence": [
+      [
+        "내 커밋",
+        "https://github.com/jinhyeok409/CBNU_tripset/commits?author=jinhyeok409"
+      ]
     ]
+  },
+  {
+    "id": "futsal-mate",
+    "title": "Futsal Mate",
+    "titleKo": "교내 풋살 매칭",
+    "summary": "레벨에 맞는 풋살 경기를 골라 신청하는 교내 매칭 웹 서비스",
+    "year": "2023",
+    "period": "2023.10 — 2023.12",
+    "type": "Team",
+    "role": "로그인 · 회원가입 · 화면 구현",
+    "featured": false,
+    "category": "web",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Thymeleaf",
+      "JPA",
+      "MariaDB"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/jinhyeok409/CBNU_futsalmate"
+      }
+    ],
+    "overview": "충북대 학생이 자기 레벨에 맞는 풋살 경기를 골라 신청하고, 12명이 모이면 경기가 확정되는 웹 서비스입니다. 4인 팀에서 회원 기능과 화면을 맡았습니다.",
+    "mine": [
+      [
+        "회원 기능",
+        "회원 데이터 모델과 회원가입 · 로그인 흐름을 Spring Boot와 JPA로 구현"
+      ],
+      [
+        "화면",
+        "로그인 · 회원가입 · 메인 화면의 마크업과 전체 스타일(CSS) 작성, 경기 정보와 신청 화면 일부 작업"
+      ]
+    ],
+    "evidence": [
+      [
+        "내 커밋",
+        "https://github.com/jinhyeok409/CBNU_futsalmate/commits?author=jinhyeok409"
+      ]
+    ],
+    "sections": []
   }
 ]

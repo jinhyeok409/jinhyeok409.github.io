@@ -187,7 +187,6 @@ header .right{display:flex;align-items:center}
 .plist .more{font-weight:700;font-size:13px;color:var(--acc);text-align:right;white-space:nowrap}
 .plist a:hover .more{text-decoration:underline;text-underline-offset:3px}
 .u,.feat .num b .u,.dmetrics b .u,.fcard .k .u{display:inline;font:inherit;font-weight:500;color:inherit;letter-spacing:-.02em;margin:0 0 0 .04em}
-.todo{display:inline-block;margin-top:10px;font:600 11px var(--mono);color:var(--acc);border:1px dashed var(--acc);padding:3px 8px}
 .trysec{background:var(--soft);margin:0 calc(var(--pad) * -1);padding:28px var(--pad);border-bottom:1px solid var(--ink)}
 .trysec .intro{font-size:17px;margin-bottom:16px;max-width:720px}
 .trysec .demo{background:#fff}
@@ -236,13 +235,75 @@ header .right{display:flex;align-items:center}
   nav.main a span{display:none}
 }
 @media (max-width:560px){.grid{grid-template-columns:1fr}nav.main{gap:14px;font-size:14px}}
+/* drawings, timeline, footer */
+.fig{display:block;width:100%;fill:none;stroke:var(--ink);stroke-width:1.6}
+.fig .l{stroke:var(--ink)}.fig .f{stroke:#c3c8d0;stroke-width:1.2}.fig .a{stroke:var(--acc);stroke-width:2.6}
+.fig .af{fill:var(--acc);stroke:none}.fig .lf{fill:var(--ink);stroke:none}.fig .band{fill:rgba(31,78,158,.12);stroke:none}.fig .dash{stroke-dasharray:4 4}
+.fcard .fig{background:var(--soft);margin-bottom:8px}
+.feat .side{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.feat .side .fig{background:var(--soft)}
+.feat .num{align-self:stretch}
+.plist a{grid-template-columns:96px 1fr 180px 150px 92px;align-items:center}
+.plist .fig{background:var(--soft)}
+.plist .when{white-space:nowrap}
+.dhead{display:grid;grid-template-columns:1fr minmax(220px,340px);gap:40px;align-items:end}
+.dhead>.fig{background:var(--soft)}
+.dhead h1{overflow-wrap:anywhere}
+.card .tcard{padding:0;border-color:var(--hair);background:var(--soft);justify-content:center}
+.card .tcard .fig{width:72%;margin:auto}
+.card .tcard .day{padding:0 18px;font-size:clamp(56px,7vw,92px);font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--ink)}
+.card:hover .tcard{background:#e9edf4}
+.rel{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin-top:48px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);font-size:14px;color:var(--gray)}
+.rel .fig{background:var(--soft)}.rel .mono{display:block}
+.rel b{display:block;font-size:22px;letter-spacing:-.03em;color:var(--ink)}.rel:hover b{color:var(--acc)}
+.rlog a{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--hair)}
+.rlog a:first-child{border-top:0;padding-top:0}.rlog .mono{color:var(--gray)}.rlog a:hover b{color:var(--acc)}
+.tl{--n:220px;position:relative}
+.tl-y{display:grid;grid-template-columns:repeat(var(--years),1fr);margin-left:var(--n);font:12px var(--mono);color:var(--gray);padding-bottom:8px}
+.tl-r{display:grid;grid-template-columns:var(--n) 1fr;align-items:center;border-top:1px solid var(--hair)}
+.tl-n{font-size:14px;font-weight:600;padding:7px 12px 7px 0;line-height:1.35}
+.tl-n small{display:block;font:11px var(--mono);color:var(--gray)}
+.tl-t{position:relative;align-self:stretch;min-height:36px;background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/calc(100%/var(--years)) 100%}
+.tl-t i{position:absolute;top:50%;height:10px;margin-top:-5px;min-width:6px;background:#aeb5c0}
+.tl-r.main .tl-t i{background:var(--acc)}.tl-r.job .tl-t i{background:var(--ink)}
+.tl-r.open:not(.job) .tl-t i{background:repeating-linear-gradient(90deg,#8d96a4 0 4px,transparent 4px 7px)}
+.tl-r.mark .tl-t i{width:11px;height:11px;min-width:0;margin:-6px 0 0 -6px;background:var(--acc);transform:rotate(45deg)}
+a.tl-r:hover{background:var(--soft)}a.tl-r:hover .tl-n{color:var(--acc)}
+.wire{display:grid;grid-template-columns:1fr 1fr 3fr;border:1px solid var(--ink)}
+.wire>div{padding:18px 16px}.wire>div+div{border-left:1px solid var(--ink)}
+.wire b{display:block;font-size:19px;letter-spacing:-.02em}.wire span{font:12px var(--mono)}
+.wire .on{background:var(--acc);color:#fff}.wire .on+.on{border-color:#fff}
+.wire .wd{background:repeating-linear-gradient(90deg,var(--soft) 0 14px,#fff 14px 28px)}
+.wire-n{font-size:15px;margin-top:12px;color:#444}
+#foot{margin-top:96px;background:var(--ink);color:#fff}
+.ft{padding:56px 0 40px;display:grid;gap:22px}
+.ft p{font-size:17px;color:#c5cad2}
+.ft-m{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ft-m a{font-size:clamp(24px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.ft-m a:hover{color:#9fc0ff}
+.ft-m button{font:600 13px var(--font);color:#fff;background:none;border:1px solid #6b7280;padding:8px 14px;cursor:pointer}
+.ft-m button:hover{background:#fff;color:var(--ink)}
+.ft-l{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid #333a44;padding-top:20px;font-size:14px}
+.ft-l a{text-decoration:underline;text-underline-offset:4px}.ft-l span{margin-left:auto;color:#9aa3ad}
+#foot :focus-visible{outline-color:#9fc0ff}
+.pager{margin-bottom:0}
+@media (max-width:860px){
+  .plist a{grid-template-columns:88px 1fr;gap:4px 16px}.plist .fig{grid-row:1/4;align-self:start}.plist a>span.more{display:none}.plist .st,.plist .when{grid-column:2}
+  .dhead{grid-template-columns:1fr;gap:24px}.dhead>.fig{max-width:260px}
+  .feat .side .fig{max-width:300px}.fcard .fig{max-width:300px}
+  .tl{--n:132px}.tl-n{font-size:13px}
+  .rel{grid-template-columns:96px 1fr}.wire>div{padding:12px 10px}.wire b{font-size:15px}
+  .ft-l span{margin-left:0;flex-basis:100%}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#/">JH.KIM<i></i></a><div class="right"><nav class="main" id="nav"></nav><a class="hcta" href="mailto:kjh122764@naver.com">연락하기</a></div></div></header>
 <main class="wrap" id="app"></main>
+<footer id="foot"></footer>
 <script type="module">
-import { load, esc, icon, usedIn, ph, postBody, showDate, route } from "./assets/js/site.js";
+import { load, esc, icon, usedIn, postBody, showDate, route } from "./assets/js/site.js";
+import { fig, DIAGRAMS } from "./assets/js/figures.js";
 const { profile, resume, projects, posts } = await load();
 const TABS = [["profile", "Profile"], ["log", "Log"], ["stack", "Stack"], ["projects", "Projects"]];
 const archive = await fetch("data/archive.json").then(r => r.json());
@@ -253,44 +314,9 @@ const wip = p => p.status === "in-progress";
 const pad2 = n => String(n).padStart(2, "0");
 let tag = "전체";
 
-// ---- Presentation and content added on top of projects.json (would move into the data) ----
-const SHOT_GOOD = "/assets/img/log/posecorrection-good.jpg";
-const SHOT_BAD = "/assets/img/log/posecorrection-bad.jpg";
-const METRIC_HTML = { "classroom-booking": { 0: `30<span class="u">칸</span> → 1<span class="u">줄</span>` } };
-// Add an "after" note here once the new registration time is measured, e.g. { 1: "개선 후 ○분" }.
-const METRIC_TODO = {};
-const EXTRA = {
-  "classroom-booking": { tryIt: true },
-  posecorrection: {
-    role: "요구사항 정리 · 자세 데이터 수집 · 앱 화면 구조와 카메라 연동",
-    metrics: [
-      { value: "9", label: "최종 앱이 판별하는 자세 라벨" },
-      { value: "약 1,000", label: "직접 수집한 자세 데이터 (5종 × 약 200건)" },
-      { value: "98%", label: "프로토타입 테스트 정확도 (300건)" },
-    ],
-    gallery: [
-      { src: SHOT_GOOD, caption: "프로토타입 · 바른 자세로 판정된 화면 (2025.04)" },
-      { src: SHOT_BAD, caption: "프로토타입 · 나쁜 자세로 판정되어 화면 전체에 경고 표시" },
-    ],
-    mine: [
-      ["앱 화면 구조", "로그인 → 온보딩(기준 자세 캡처) → 실시간 분석 · 스트레칭 · 기록 시각화로 이어지는 앱의 첫 구조를 React · TypeScript로 구현"],
-      ["카메라 연동", "MediaPipe 포즈 결과를 받는 스트림 훅(usePoseStream), 영상 위에 관절을 그리는 오버레이(PoseOverlay), Electron 메인 프로세스 설정"],
-      ["데이터 수집", "웹캠 관절 좌표를 자세 라벨과 함께 CSV로 저장하는 수집 스크립트를 만들고, 바른 자세 · 거북목 · 머리 기울임 · 뒤로 기댐 · 어깨 기울임을 약 200건씩 직접 수집"],
-      ["요구사항", "요구사항과 유즈케이스 정리"],
-    ],
-    evidence: [
-      ["앱 레포 커밋 2건", "https://github.com/Kimchi-Bokeumbab/PoseCorrection-front/commits?author=jinhyeok409"],
-      ["서버 레포 커밋 7건", "https://github.com/Kimchi-Bokeumbab/PoseCorrection-back/commits?author=jinhyeok409"],
-    ],
-    verify: {
-      big: "98%", sub: "Accuracy · F1 0.98",
-      text: "프로토타입 노트북에서 관절 좌표 데이터 1,499건(눈 · 코 · 귀 · 어깨 7개 부위)으로 랜덤 포레스트 분류기를 학습하고, 학습에 쓰지 않은 300건으로 평가했습니다.",
-      caveat: "같은 사람의 연속 프레임을 무작위로 나눠 평가한 결과라, 처음 보는 사람이나 다른 조명 · 카메라에서는 정확도가 더 낮을 수 있습니다.",
-    },
-    dropSections: ["Approach"],
-  },
-};
-const proj = p => ({ ...p, ...(EXTRA[p.id] || {}) });
+// Metrics whose units are set lighter than the number
+const METRIC_HTML = { "classroom-booking": { 0: `30<span class="u">칸</span> → 1<span class="u">줄</span>` }, "fall-detection": { 0: `10<span class="u">프레임</span>`, 1: `50<span class="u">px</span>`, 2: `5<span class="u">초</span>` } };
+const byId = id => projects.find(p => p.id === id);
 const metricVal = (p, i) => METRIC_HTML[p.id]?.[i] ?? esc(p.metrics[i].value);
 
 function nav(cur) {
@@ -303,28 +329,54 @@ const entries = list => list.map(e => `<div class="entry"><div><h3>${esc(e.title
 }</div><div class="when">${esc(e.period || "")}</div></div>`).join("");
 const row = (n, label, html, id = "") => `<section class="row"${id ? ` id="${id}"` : ""}><h2><b>${n}</b>${label}</h2><div>${html}</div></section>`;
 const acts = p => `<div class="acts"><a href="#/projects/${p.id}">자세히 보기 →</a>${
-  EXTRA[p.id]?.tryIt ? `<a class="try" href="#/projects/${p.id}/try">직접 체험해 보기 →</a>` : ""}</div>`;
+  p.demo ? `<a class="try" href="#/projects/${p.id}/try">직접 체험해 보기 →</a>` : ""}</div>`;
+
+// ---- Timeline: one bar per project or job, one mark per award or certificate, all from the data files ----
+const ym = v => { const m = /(\d{4})\.(\d{2})/.exec(v || ""); return m ? +m[1] * 12 + +m[2] - 1 : null; };
+function timeline() {
+  const d = new Date(), now = d.getFullYear() * 12 + d.getMonth();
+  const span = p => { const [a, b] = String(p).split("—"); const from = ym(a); return { from, to: b === undefined ? from : ym(b) ?? now, open: b !== undefined && ym(b) === null }; };
+  const bars = [...resume.experience.map(e => ({ name: e.title, ...span(e.period), job: true })),
+    ...projects.map(p => ({ name: p.title, href: `#/projects/${p.id}`, main: p.featured, ...span(p.period) }))].filter(x => x.from !== null).sort((a, b) => b.from - a.from || b.to - a.to);
+  const marks = [...resume.awards.map(e => ({ name: "공모전 우수상", at: ym(e.period) })), ...resume.certifications.map(e => ({ name: e.title, at: ym(e.period) }))].filter(m => m.at !== null);
+  const y0 = Math.floor(Math.min(...bars.map(x => x.from)) / 12), y1 = Math.floor(now / 12), start = y0 * 12, total = (y1 - y0 + 1) * 12;
+  const pc = n => (n / total * 100).toFixed(2) + "%", fmt = n => `${Math.floor(n / 12)}.${pad2(n % 12 + 1)}`;
+  const groups = Object.values(marks.reduce((o, m) => ((o[m.at] ||= { at: m.at, names: [] }).names.push(m.name), o), {}));
+  return `<div class="tl" style="--years:${y1 - y0 + 1}"><div class="tl-y">${Array.from({ length: y1 - y0 + 1 }, (_, i) => `<span>${y0 + i}</span>`).join("")}</div>
+    ${bars.map(b => { const when = b.open ? `${fmt(b.from)} — ${b.job ? "현재" : "진행 중"}` : b.to === b.from ? fmt(b.from) : `${fmt(b.from)} — ${fmt(b.to)}`;
+      const inner = `<span class="tl-n">${esc(b.name)}<small>${when}</small></span><span class="tl-t"><i style="left:${pc(b.from - start)};width:${pc(b.to - b.from + 1)}"></i></span>`;
+      const cls = `tl-r${b.main ? " main" : ""}${b.job ? " job" : ""}${b.open ? " open" : ""}`;
+      return b.href ? `<a class="${cls}" href="${b.href}">${inner}</a>` : `<div class="${cls}">${inner}</div>`; }).join("")}
+    ${groups.sort((a, b) => b.at - a.at).map(g => `<div class="tl-r mark"><span class="tl-n">${g.names.map(esc).join(" · ")}<small>${fmt(g.at)}</small></span><span class="tl-t"><i style="left:${pc(g.at - start + .5)}"></i></span></div>`).join("")}</div>`;
+}
+const cover = p => p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="" loading="lazy">`
+  : p.project && fig(p.project) ? `<div class="tcard">${fig(p.project)}</div>`
+  : `<div class="tcard"><b class="day">${showDate(p.date).slice(5)}</b></div>`;
+const footer = () => `<div class="wrap"><div class="ft"><p>함께 일하고 싶거나<br>궁금한 점이 있으면 편하게 연락 주세요.</p>
+  <div class="ft-m"><a href="mailto:${EMAIL}">${EMAIL}</a><button type="button" id="copy">주소 복사</button></div>
+  <div class="ft-l"><a href="${esc(profile.contact.github)}" target="_blank" rel="noopener">GitHub ↗</a><a href="${profile.resumePdf}">이력서 PDF ↓</a><span>${esc(profile.name.ko)} ${esc(profile.name.en)}</span></div></div></div>`;
 
 const views = {
   profile() {
-    const feat = projects.filter(p => p.featured).map(proj);
+    const feat = projects.filter(p => p.featured);
     app.innerHTML = head("Profile", "경력, 수상, 학력, 자격증을 한 페이지에 모았습니다.", "tight") +
       `<section class="hero"><div><p>${profile.statement}</p>
         <div class="facts">${profile.status.map(s => `<div><span class="mono">${esc(s.label)}</span>${esc(s.value)}</div>`).join("")}</div>
         <div class="ctas"><a class="btn primary" href="#/projects">대표작 보기 →</a><a class="btn dark" href="mailto:${EMAIL}">연락하기 ✉</a>
           <a class="btn ghost" href="${profile.resumePdf}">이력서 PDF ↓</a></div></div>
         <img src="${profile.about.photo}" alt="김진혁"></section>` +
-      row("00", "Featured", `<div class="fstrip">${feat.map(p => `<article class="fcard">
+      row("00", "Featured", `<div class="fstrip">${feat.map(p => `<article class="fcard">${fig(p.id)}
         <span class="top">${esc(p.type)} · ${esc(p.period)}</span>
-        <h3><a href="#/projects/${p.id}">${esc(p.title)}</a>${p.tryIt ? '<span class="badge">체험 가능</span>' : ""}</h3>
+        <h3><a href="#/projects/${p.id}">${esc(p.title)}</a>${p.demo ? '<span class="badge">체험 가능</span>' : ""}</h3>
         <p>${esc(p.summary)}</p>
         ${p.metrics?.length ? `<div class="k">${metricVal(p, 0)}<small>${esc(p.metrics[0].label)}</small></div>` : ""}
         ${acts(p)}</article>`).join("")}</div>`) +
       row("01", "Experience", entries(resume.experience)) +
       row("02", "Awards", entries(resume.awards)) +
-      row("03", "Education", entries(resume.education)) +
-      row("04", "Certifications", entries(resume.certifications)) +
-      row("05", "Etc.", entries(resume.etc)) + `<div style="height:96px"></div>`;
+      row("03", "Timeline", timeline()) +
+      row("04", "Education", entries(resume.education)) +
+      row("05", "Certifications", entries(resume.certifications)) +
+      row("06", "Etc.", entries(resume.etc));
   },
   log(id) {
     if (id) {
@@ -333,7 +385,8 @@ const views = {
       const older = FEED[i + 1], newer = FEED[i - 1];
       app.innerHTML = `<article class="post"><a class="back" href="#/log">← LOG</a><h1>${esc(p.title)}</h1>
         <div class="meta"><span>${showDate(p.date)}</span><span>${esc(p.tag)}</span></div>
-        <div class="post-body">${postBody(p)}</div></article>
+        <div class="post-body">${postBody(p)}</div>
+        ${byId(p.project) ? `<a class="rel" href="#/projects/${p.project}">${fig(p.project)}<span><span class="mono">관련 프로젝트</span><b>${esc(byId(p.project).title)}</b>${esc(byId(p.project).summary)}</span></a>` : ""}</article>
         <nav class="pager" style="max-width:720px;margin:0 auto 96px">${older ? `<a href="#/log/${older.id}"><span class="mono">← 이전 글</span><b style="font-size:22px">${esc(older.title)}</b></a>` : "<span></span>"}${
           newer ? `<a href="#/log/${newer.id}"><span class="mono">다음 글 →</span><b style="font-size:22px">${esc(newer.title)}</b></a>` : "<span></span>"}</nav>`;
       return;
@@ -343,56 +396,57 @@ const views = {
     app.innerHTML = head("Log", `일하고 만들면서 남긴 기록입니다.`) +
       `<div class="chips">${tags.map(t => `<button aria-pressed="${t === tag}" data-t="${t}">${t}</button>`).join("")}</div>
       <div class="grid">${list.map(p => `<a class="card" href="#/log/${p.id}">
-        ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="" loading="lazy">` : `<div class="tcard"><span class="mono">${esc(p.tag)}</span><b>${esc(p.title)}</b></div>`}
-        <div class="meta"><span>${showDate(p.date)}</span></div>
+        ${cover(p)}
+        <div class="meta"><span>${showDate(p.date)}</span><span>${esc(p.tag)}</span></div>
         <h3>${esc(p.title)}</h3><p>${esc(p.summary || "")}</p></a>`).join("")}</div>`;
     app.querySelectorAll(".chips button").forEach(b => b.onclick = () => { tag = b.dataset.t; views.log(); });
   },
   projects(id, sub) {
     if (id) return views.project(id, sub);
-    const feat = projects.filter(p => p.featured).map(proj), now = projects.filter(wip), rest = projects.filter(p => !p.featured && !wip(p));
-    const list = l => `<div class="plist">${l.map(p => `<a href="#/projects/${p.id}"><div><h3>${esc(p.title)}${wip(p) ? '<span class="wip">진행 중</span>' : ""}</h3><p>${esc(p.summary)}</p></div>
+    const feat = projects.filter(p => p.featured), now = projects.filter(wip), rest = projects.filter(p => !p.featured && !wip(p)).sort((a, b) => b.period.localeCompare(a.period));
+    const list = l => `<div class="plist">${l.map(p => `<a href="#/projects/${p.id}">${fig(p.id)}<div><h3>${esc(p.title)}${wip(p) ? '<span class="wip">진행 중</span>' : ""}</h3><p>${esc(p.summary)}</p></div>
       <span class="st">${p.stack.slice(0, 3).map(esc).join(" · ")}</span><span class="when">${esc(p.period)}</span><span class="more">자세히 보기 →</span></a>`).join("")}</div>`;
     app.innerHTML = head("Projects", `대표 프로젝트 ${feat.length}개, 진행 중 ${now.length}개, 이전 프로젝트 ${rest.length}개입니다.`) +
       `<section class="pgroup"><h2><b>01</b>Featured</h2><div>${feat.map(p => `<article class="feat"><div>
         <div class="top"><span>${esc(p.type)}</span><span>${esc(p.period)}</span></div>
-        <h3><a href="#/projects/${p.id}">${esc(p.title)}</a></h3><div class="ko">${esc(p.titleKo || "")}${p.tryIt ? '<span class="badge">체험 가능</span>' : ""}</div><p>${esc(p.summary)}</p>
+        <h3><a href="#/projects/${p.id}">${esc(p.title)}</a></h3><div class="ko">${esc(p.titleKo || "")}${p.demo ? '<span class="badge">체험 가능</span>' : ""}</div><p>${esc(p.summary)}</p>
         <div class="icons" style="font:12px var(--mono);color:var(--gray)">${p.stack.map(esc).join(" · ")}</div>${acts(p)}</div>
-        ${p.metrics?.length ? `<div class="num"><b>${metricVal(p, 0)}</b><span>${esc(p.metrics[0].label)}</span></div>` : "<div></div>"}</article>`).join("")}</div></section>` +
+        <div class="side">${fig(p.id)}${p.metrics?.length ? `<div class="num"><b>${metricVal(p, 0)}</b><span>${esc(p.metrics[0].label)}</span></div>` : ""}</div></article>`).join("")}</div></section>` +
       `<section class="pgroup"><h2><b>02</b>In progress</h2>${list(now)}</section>` +
       `<section class="pgroup"><h2><b>03</b>Earlier</h2>${list(rest)}</section>` +
       `<section class="pgroup"><h2><b>04</b>Archive</h2><div class="arch">${archive.map(a => {
         const inner = `<div>${esc(a.title)} <span>· ${esc(a.desc)}</span></div><span>${esc(a.stack)}</span><span>${esc(a.year)}</span>`;
         return a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="a">${inner}</div>`;
-      }).join("")}</div></section><div style="height:96px"></div>`;
+      }).join("")}</div></section>`;
   },
   async project(id, sub) {
     const i = projects.findIndex(p => p.id === id);
     if (i < 0) return views.projects();
-    const p = proj(projects[i]), prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
+    const p = projects[i], prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
     let n = 0; const num = () => pad2(++n);
-    const sections = p.sections.filter(s => !(p.dropSections || []).includes(s.title));
-    app.innerHTML = `<section class="dhead"><div class="crumb"><a href="#/projects">Projects</a> / ${esc(p.type)}${wip(p) ? " · 진행 중" : ""} · ${pad2(i + 1)} of ${projects.length}</div>
+    const related = FEED.filter(x => x.project === p.id);
+    app.innerHTML = `<section class="dhead"><div class="dh-t"><div class="crumb"><a href="#/projects">Projects</a> / ${esc(p.type)}${wip(p) ? " · 진행 중" : ""} · ${pad2(i + 1)} of ${projects.length}</div>
         <h1>${esc(p.title)}</h1><div class="ko">${esc(p.titleKo || "")}</div><p>${esc(p.summary)}</p>
-        ${p.tryIt ? `<div class="ctas" style="margin-top:22px"><a class="btn primary" href="#/projects/${p.id}/try">직접 체험해 보기 ↓</a></div>` : ""}</section>
+        ${p.demo ? `<div class="ctas" style="margin-top:22px"><a class="btn primary" href="#/projects/${p.id}/try">직접 체험해 보기 ↓</a></div>` : ""}</div>${fig(p.id)}</section>
       <section class="dmeta">
         <div><span class="mono">Period</span>${esc(p.period)}</div>
         <div><span class="mono">Role</span>${esc(p.role)}</div>
         <div><span class="mono">Stack</span>${p.stack.map(esc).join(", ")}</div>
         <div><span class="mono">Links</span>${p.links.length ? p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("") : `<span style="color:var(--gray)">${esc(p.linkNote || "공개 링크 없음")}</span>`}</div>
       </section>
-      ${p.metrics?.length ? `<section class="dmetrics" style="--n:${p.metrics.length}">${p.metrics.map((m, k) => `<div><b>${metricVal(p, k)}</b><span>${esc(m.label)}</span>${
-        METRIC_TODO[p.id]?.[k] ? `<span class="todo">${esc(METRIC_TODO[p.id][k])}</span>` : ""}</div>`).join("")}</section>` : ""}
-      ${p.tryIt ? `<section class="trysec" id="try"><div class="row" style="border:0;padding:0"><h2><b>${num()}</b>Try it · 직접 체험</h2><div>
-        <p class="intro">요일이나 기간을 바꿔 보세요. 날짜가 자동으로 채워지고, 기존 예약과 겹치는 날은 등록 전에 걸러집니다. 충돌 건수를 누르면 겹치는 날짜만 볼 수 있습니다.</p>
+      ${p.metrics?.length ? `<section class="dmetrics" style="--n:${p.metrics.length}">${p.metrics.map((m, k) => `<div><b>${metricVal(p, k)}</b><span>${esc(m.label)}</span></div>`).join("")}</section>` : ""}
+      ${p.demo ? `<section class="trysec" id="try"><div class="row" style="border:0;padding:0"><h2><b>${num()}</b>Try it · 직접 체험</h2><div>
+        <p class="intro">${esc(p.tryIntro)}</p>
         <div id="demo"></div></div></div></section>` : ""}
       ${p.gallery ? row(num(), "Screens", `<div class="gallery">${p.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>`) : ""}
       ${row(num(), "Overview", `<p class="lead">${esc(p.overview)}</p>`)}
       ${p.mine ? row(num(), "My part", `<ul class="b mine">${p.mine.map(([k, v]) => `<li><b>${esc(k)}</b> — ${esc(v)}</li>`).join("")}</ul>
         <div class="evidence">근거 · ${p.evidence.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`) : ""}
+      ${p.diagram ? row(num(), "Format", DIAGRAMS[p.diagram]) : ""}
       ${p.verify ? row(num(), "Verification", `<div class="verify"><div class="big">${esc(p.verify.big)}<small>${esc(p.verify.sub)}</small></div>
         <div><p>${esc(p.verify.text)}</p><p class="caveat">${esc(p.verify.caveat)}</p></div></div>`) : ""}
-      ${sections.map(s => row(num(), esc(s.title), `<ul class="b">${s.body.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`)).join("")}
+      ${p.sections.map(s => row(num(), esc(s.title), `<ul class="b">${s.body.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`)).join("")}
+      ${related.length ? row(num(), "Log", `<div class="rlog">${related.map(x => `<a href="#/log/${x.id}"><span class="mono">${showDate(x.date)}</span><b>${esc(x.title)}</b></a>`).join("")}</div>`) : ""}
       <nav class="pager"><a href="#/projects/${prev.id}"><span class="mono">← Previous</span><b>${esc(prev.title)}</b></a>
         <a href="#/projects/${next.id}"><span class="mono">Next →</span><b>${esc(next.title)}</b></a></nav>`;
     if (p.demo) (await import(`./assets/js/demo-${p.demo}.js`)).mount(document.getElementById("demo"));
@@ -408,7 +462,7 @@ const views = {
         return `<details class="tile"><summary aria-label="${esc(name)} — 사용한 프로젝트 ${u.length}개 보기">${face}</summary>
           <div class="used"><span class="mono">USED IN<button type="button" class="x" aria-label="닫기">✕</button></span>
           ${u.map(p => `<a href="#/projects/${p.id}">${esc(p.title)} →</a>`).join("")}</div></details>`;
-      }).join("")}</div></section>`).join("") + `<div style="height:96px"></div>`;
+      }).join("")}</div></section>`).join("");
     const all = [...app.querySelectorAll("details.tile")];
     all.forEach(d => {
       d.addEventListener("toggle", () => { if (d.open) all.forEach(o => o !== d && (o.open = false)); });
@@ -417,7 +471,19 @@ const views = {
     });
   },
 };
-route(([v, id, sub]) => { const k = views[v] && v !== "project" ? v : "profile"; nav(k); views[k](id, sub); });
+const SITE = document.title;
+document.getElementById("foot").innerHTML = footer();
+document.getElementById("copy").onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(EMAIL); b.textContent = "복사했습니다"; } catch { b.textContent = "직접 선택해 복사해 주세요"; }
+  setTimeout(() => { b.textContent = "주소 복사"; }, 2000);
+};
+route(([v, id, sub]) => {
+  const k = views[v] && v !== "project" ? v : "profile";
+  nav(k); views[k](id, sub);
+  const item = id && (k === "projects" ? byId(id) : k === "log" ? FEED.find(x => x.id === id) : null);
+  document.title = item ? `${item.title} — 김진혁` : k === "profile" ? SITE : `${TABS.find(t => t[0] === k)[1]} — 김진혁`;
+});
 </script>
 </body>
 </html>

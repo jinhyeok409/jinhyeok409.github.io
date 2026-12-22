@@ -7,13 +7,6 @@
     "url": "https://github.com/jinhyeok409/CBNU_computer_vision"
   },
   {
-    "title": "Futsal Mate",
-    "desc": "풋살 경기 일정을 정하고 참가 여부를 투표하는 Java 웹 서비스",
-    "year": "2023",
-    "stack": "Java / JSP",
-    "url": "https://github.com/jinhyeok409/CBNU_futsalmate"
-  },
-  {
     "title": "영상 처리 과제",
     "desc": "감마 보정, 명암 변환, 필터링 비교",
     "year": "2025",

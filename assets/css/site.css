@@ -74,3 +74,36 @@ button.demo__jump small u { text-underline-offset: 3px; }
   .demo__compare > *:last-child { border-bottom: 0; }
   .demo-block .block__label { margin-bottom: 20px; }
 }
+
+/* Fall detection demo */
+.fd__pick { display: flex; border-bottom: 1px solid var(--ink); }
+.fd__pick button { flex: 1; font: 700 16px var(--font); padding: 14px 8px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.fd__pick button + button { border-left: 1px solid var(--ink); }
+.fd__pick button:hover { background: var(--soft); }
+.fd__pick button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fd__view { display: grid; grid-template-columns: 5fr 8fr; }
+.fd__cam { width: 100%; max-height: 380px; background: var(--soft); border-right: 1px solid var(--hair); fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.fd__cam .floor { stroke-width: 1.5; stroke: #9aa3ad; }
+.fd__cam .sh { stroke: var(--acc); stroke-width: 7; }
+.fd__cam .kp { fill: #fff; stroke: var(--acc); stroke-width: 4; }
+.fd__plot { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fd__plot .mono { color: var(--gray); }
+.fd__plot > svg { width: 100%; flex: 1; min-height: 130px; height: 0; border: 1px solid var(--hair); }
+.fd__plot .trace { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.fd__plot .win { fill: rgba(31, 78, 158, .14); }
+.fd__meter { position: relative; }
+.fd__meter > div:first-child { display: flex; justify-content: space-between; align-items: baseline; }
+.fd__meter b { font-size: 34px; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fd__meter .bar { position: relative; height: 14px; background: var(--soft); margin: 8px 0 6px; }
+.fd__meter .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
+.fd__meter .bar em { position: absolute; top: -5px; bottom: -5px; left: 33.33%; width: 2px; background: var(--acc); }
+.fd__meter .lim { padding-left: calc(33.33% - 2px); }
+.fd.is-over .bar i { background: var(--acc); }
+.fd.is-over .fd__meter b { color: var(--acc); }
+.fd__state { padding: 14px 16px; border-top: 1px solid var(--ink); font-weight: 700; font-size: 16px; }
+.fd.is-fall .fd__state { background: var(--acc); color: #fff; }
+@media (max-width: 820px) {
+  .fd__view { grid-template-columns: 1fr; }
+  .fd__cam { height: 240px; border-right: 0; border-bottom: 1px solid var(--hair); }
+  .fd__plot > svg { flex: none; height: 130px; }
+}
