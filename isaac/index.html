@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Binding of Jinhyeok</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--paper:#d9c7a3;--ink:#2a1a12;--blood:#8e1f1f;--gold:#e0b04a;--blue:#4f86d9}
+html,body{height:100%;background:#0b0706;color:var(--paper);font-family:Galmuri11,"Apple SD Gothic Neo",monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;inset:0;margin:auto;width:min(100vw,160vh);aspect-ratio:512/320;max-height:100vh}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,4,3,.62);z-index:5;padding:16px}
+.ov.on{display:flex}
+button,.b{font:inherit;font-size:14px;cursor:pointer;color:var(--ink);background:none;border:2px solid var(--ink);padding:9px 14px;text-decoration:none;display:inline-block}
+button.p,.b.p{background:var(--blood);border-color:var(--blood);color:#f6e8cc}
+button:hover,.b:hover,button:focus-visible,.b:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.paper{background:var(--paper);color:var(--ink);width:min(460px,100%);max-height:92vh;overflow:auto;padding:24px;border:4px solid var(--ink);box-shadow:0 0 0 4px #b39b70,10px 12px 0 rgba(0,0,0,.5);transform:rotate(-.6deg);touch-action:auto}
+.paper h2{font-size:24px;line-height:1.25;margin:4px 0 2px}
+.paper p{font-size:14px;line-height:1.7;margin-top:10px;word-break:keep-all}
+.paper .q{font-size:12px;color:#7a5b3a}.paper .fx{color:var(--blood)}
+.paper .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.card{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.card canvas{width:72px;height:72px;background:#3a261a;border:3px solid var(--ink)}
+#title{background:radial-gradient(circle at 50% 45%,#3b2418,#0b0706 70%);text-align:center}
+#title h1{font-size:clamp(30px,6.4vw,68px);line-height:1.05;color:var(--paper);text-shadow:4px 4px 0 var(--blood),8px 8px 0 #000;font-weight:700}
+#title h1 small{display:block;font-size:.42em;margin-bottom:.35em;color:#b99c6d;text-shadow:3px 3px 0 #000}
+#title p{margin-top:22px;font-size:15px;line-height:1.9;color:#b99c6d;word-break:keep-all}
+#title .row{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+#title .b{border-color:#7a5b3a;color:var(--paper)}#title .b.p{border-color:var(--blood)}
+#title canvas{width:96px;height:108px;margin:0 auto 14px}
+#banner{position:absolute;left:0;right:0;bottom:1.5%;text-align:center;pointer-events:none;opacity:0;transform:scaleX(.6);transition:.18s;background:rgba(10,5,4,.86);padding:8px 0;z-index:4}
+#banner.on{opacity:1;transform:none}#banner b{display:block;font-size:clamp(17px,2.6vw,28px)}#banner span{font-size:12px;color:#c9ab78}
+#hint{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);font-size:12px;background:rgba(10,5,4,.75);padding:5px 10px;display:none;z-index:3;white-space:nowrap;cursor:pointer}
+.touch{display:none}@media (pointer:coarse){.touch{display:inline}.keys{display:none}#hint{padding:10px 14px;bottom:6%}}
+#top{position:fixed;right:10px;bottom:10px;z-index:4;display:flex;gap:6px}#top button{color:#b99c6d;border-color:#4a3323;font-size:12px;padding:6px 9px;background:rgba(10,5,4,.7)}
+.stick{position:fixed;bottom:22px;width:112px;height:112px;border:3px solid rgba(217,199,163,.35);border-radius:50%;display:none;z-index:4}
+.stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(217,199,163,.4)}
+#sl{left:20px}#sr{right:20px}
+@media (pointer:coarse){.stick{display:block}#top{bottom:auto;top:10px}}
+@media (pointer:coarse) and (orientation:landscape){#top{flex-direction:column;right:4px;top:4px}#top button{font-size:11px;padding:5px 6px}}
+@media (pointer:coarse) and (orientation:portrait){#stage{margin-top:18vh}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="512" height="320" aria-label="방을 돌아다니며 프로젝트를 모으는 게임"></canvas>
+  <div id="banner" role="status"><b></b><span></span></div><div id="hint"></div></div>
+<div id="sl" class="stick"><i></i></div><div id="sr" class="stick"><i></i></div>
+<div id="top"><button id="snd">소리 켜짐</button><button id="pz">일시정지</button></div>
+<div id="title" class="ov on"><div><canvas id="face" width="16" height="18"></canvas>
+  <h1><small>The Binding of</small>Jinhyeok</h1>
+  <p><span class="keys">이동 WASD · 눈물 발사 방향키 · 소리 M · 일시정지 Esc</span><span class="touch">왼쪽 스틱 이동 · 오른쪽 스틱 눈물 발사</span><br>지하에 흩어진 프로젝트를 모으고 반복 업무를 물리치세요.</p>
+  <div class="row"><button class="p" id="go">시작하기</button><a class="b" href="../index.html">일반 사이트로</a></div>
+  <p style="font-size:11px;margin-top:18px;opacity:.75">The Binding of Isaac에서 영감을 받은 팬 작업입니다. 원작의 그림과 소리는 쓰지 않았습니다.</p></div></div>
+<div id="modal" class="ov" role="dialog" aria-modal="true"><div class="paper" id="paper"></div></div>
+<script>
+// Copy of ../data for when index.html is opened as a file. The served version reads ../data itself.
+window.DATA = {
+ "projects": [
+  {
+   "id": "classroom-booking",
+   "title": "Booking Ledger",
+   "summary": "강의실 반복 예약을 기간·요일 입력 한 번으로 등록하는 행정 업무 도구",
+   "type": "Work",
+   "period": "2026.10 — 2026.12",
+   "metrics": [
+    {
+     "value": "30 → 1",
+     "label": "정규수업 1건 입력 (칸 → 줄)"
+    },
+    {
+     "value": "5~10분",
+     "label": "기존 1건 수기 등록 시간"
+    },
+    {
+     "value": "우수상",
+     "label": "KAIST 행정 AI 공모전 (2026.11)"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "posecorrection",
+   "title": "PoseCorrection",
+   "summary": "웹캠으로 자세를 판별하고 맞춤 교정·스트레칭을 안내하는 데스크톱 앱",
+   "type": "Team",
+   "period": "2025.03 — 2025.10",
+   "metrics": [
+    {
+     "value": "9",
+     "label": "최종 앱이 판별하는 자세 라벨"
+    },
+    {
+     "value": "약 1,000",
+     "label": "직접 수집한 자세 데이터 (5종 × 약 200건)"
+    },
+    {
+     "value": "98%",
+     "label": "프로토타입 테스트 정확도 (300건)"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "fall-detection",
+   "title": "Fall Detection",
+   "summary": "자세 추정으로 낙상 징후를 감지하고, 손동작으로 조명을 제어하는 임베디드 시스템",
+   "type": "Team",
+   "period": "2025.03 — 2025.06",
+   "metrics": [
+    {
+     "value": "10프레임",
+     "label": "어깨 높이를 비교하는 구간"
+    },
+    {
+     "value": "50px",
+     "label": "낙상으로 보는 하강 기준"
+    },
+    {
+     "value": "5초",
+     "label": "같은 낙상을 다시 저장하지 않는 간격"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "id": "gongspec",
+   "title": "Gongspec",
+   "summary": "자격증·어학 점수로 기관별 공기업 서류전형 점수를 계산하는 웹 서비스",
+   "type": "Personal",
+   "period": "2026.12 — 진행 중",
+   "metrics": [
+    {
+     "value": "12",
+     "label": "배점을 정리한 공공기관"
+    },
+    {
+     "value": "45",
+     "label": "직렬별 모집단위"
+    },
+    {
+     "value": "53",
+     "label": "통과한 자동 테스트"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "gongcheck",
+   "title": "Gongcheck",
+   "summary": "공기업 준비생을 위한 채용 공고·지원 전형·공부 기록 관리 플랫폼",
+   "type": "Personal",
+   "period": "2026.12 — 진행 중",
+   "metrics": [
+    {
+     "value": "22",
+     "label": "1차 출시 범위 핵심 기능"
+    },
+    {
+     "value": "9",
+     "label": "구현·검증을 마친 기능"
+    },
+    {
+     "value": "13",
+     "label": "일부 구현한 기능"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "taskflow",
+   "title": "Taskflow",
+   "summary": "보드 · 컬럼 · 카드로 일을 나누고 라벨 · 마감일 · 체크리스트로 관리하는 풀스택 칸반 웹앱",
+   "type": "Personal",
+   "period": "2026.02 — 진행 중",
+   "featured": false
+  },
+  {
+   "id": "torrent-clone",
+   "title": "Torrent Clone",
+   "summary": "파일을 조각으로 나눠 여러 피어에게서 동시에 받는, C로 구현한 토렌트 시스템",
+   "type": "Team",
+   "period": "2024.11",
+   "featured": false
+  },
+  {
+   "id": "yolo-rps",
+   "title": "Hand Sign Detector",
+   "summary": "영상에서 손을 찾아 가위·바위·보를 구분하는 객체 탐지 모델",
+   "type": "Personal",
+   "period": "2026.06",
+   "metrics": [
+    {
+     "value": "94.6%",
+     "label": "Precision"
+    },
+    {
+     "value": "92.2%",
+     "label": "Recall"
+    },
+    {
+     "value": "94.9%",
+     "label": "mAP50"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "id": "tripset",
+   "title": "Tripset",
+   "summary": "여행 이야기와 일정을 나누는 앱의 Flutter 화면",
+   "type": "Team",
+   "period": "2024.04 — 2024.06",
+   "featured": false
+  },
+  {
+   "id": "futsal-mate",
+   "title": "Futsal Mate",
+   "summary": "레벨에 맞는 풋살 경기를 골라 신청하는 교내 매칭 웹 서비스",
+   "type": "Team",
+   "period": "2023.10 — 2023.12",
+   "featured": false
+  }
+ ],
+ "posts": [
+  {
+   "id": "engineer-information-processing",
+   "title": "정보처리기사 합격 !",
+   "date": "2026-12-18",
+   "summary": "2026년 12월 18일 정보처리기사에 최종 합격했습니다."
+  },
+  {
+   "id": "gongspec-data",
+   "title": "12개 기관 배점표를 데이터로 옮기기",
+   "date": "2026-12-15",
+   "summary": "기관마다 모양이 다른 서류전형 배점표를 한 형식의 데이터로 정리하고, 계산 규칙을 자동 테스트로 묶었습니다."
+  },
+  {
+   "id": "award",
+   "title": "KAIST 행정 AI 공모전 우수상",
+   "date": "2026-11-28",
+   "summary": "강의실 예약 통합관리대장 사례로 KAIST 행정발전센터 공모전에서 우수상을 받았습니다."
+  },
+  {
+   "id": "booking-ledger",
+   "title": "강의실 예약 30칸을 한 줄로",
+   "date": "2026-11-10",
+   "summary": "정규수업 한 건을 등록하려고 20~30칸에 같은 내용을 옮겨 적던 일을, 기간과 요일 입력 한 번으로 바꿨습니다."
+  },
+  {
+   "id": "sqld-adsp",
+   "title": "SQLD와 ADsP, 같은 달에 합격",
+   "date": "2026-06-30",
+   "summary": "SQLD와 ADsP를 2026년 6월에 함께 취득했습니다."
+  },
+  {
+   "id": "posecorrection-proto",
+   "title": "자세 교정 프로토타입 첫 화면",
+   "date": "2025-04-02",
+   "summary": "웹캠 영상에서 얼굴과 어깨 관절을 잡아, 바른 자세와 나쁜 자세를 화면에서 바로 구분해 본 첫 프로토타입."
+  }
+ ],
+ "resume": {
+  "experience": [
+   {
+    "title": "KAIST 자연과학대학 행정 인턴",
+    "sub": "KAIST College of Natural Sciences · 학장 전실",
+    "period": "2026.07 — 현재"
+   }
+  ],
+  "awards": [
+   {
+    "title": "AI 기술 「행정」업무 적용 사례 공모전 우수상",
+    "sub": "KAIST 행정발전센터 · AI를 활용한 강의실 예약관리 업무 효율화 및 통합 관리대장 구축",
+    "period": "2026.11"
+   }
+  ],
+  "certifications": [
+   {
+    "title": "정보처리기사",
+    "sub": "Engineer Information Processing · 한국산업인력공단",
+    "period": "2026.12"
+   },
+   {
+    "title": "SQLD",
+    "sub": "SQL Developer · 한국데이터산업진흥원",
+    "period": "2026.06"
+   },
+   {
+    "title": "ADsP",
+    "sub": "Advanced Data Analytics Semi-Professional · 한국데이터산업진흥원",
+    "period": "2026.06"
+   },
+   {
+    "title": "빅데이터분석기사",
+    "sub": "Engineer Big Data Analysis · 한국데이터산업진흥원",
+    "period": "필기 합격"
+   },
+   {
+    "title": "TOEIC 780",
+    "sub": "Test of English for International Communication",
+    "period": ""
+   }
+  ]
+ },
+ "profile": {
+  "name": {
+   "en": "Jinhyeok Kim",
+   "ko": "김진혁",
+   "short": "JH.KIM"
+  },
+  "contact": {
+   "email": "kjh122764@naver.com",
+   "github": "https://github.com/jinhyeok409",
+   "links": []
+  },
+  "resumePdf": "assets/files/resume.pdf"
+ }
+};
+</script>
+<script>
+// A small room-crawler version of the portfolio. All art is drawn here; the text comes from ../data.
+(async () => {
+const $ = s => document.querySelector(s), cv = $("#c"), g = cv.getContext("2d");
+g.imageSmoothingEnabled = false;
+const W = 512, H = 320, L = 48, R = W - 48, T = 48, B = H - 48, CX = W / 2, CY = H / 2;
+// Opened as a file, a browser blocks reading ../data and running the site's modules: use the copy in window.DATA and link to the live site.
+const LOCAL = !location.protocol.startsWith("http"), SITE = LOCAL ? "https://jinhyeok409.github.io/" : "../";
+const json = f => LOCAL ? window.DATA[f] : fetch(`../data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(() => window.DATA[f]);
+const [projects, posts, resume, profile] = await Promise.all(["projects", "posts", "resume", "profile"].map(json));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const rnd = (a, b) => a + Math.random() * (b - a), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+$("#title a").href = SITE;
+
+// ---- sprites ----
+const PAL = { k: "#17100d", h: "#2e2523", s: "#f0cdb0", d: "#d39f80", w: "#fff", e: "#0d0908", n: "#27303f", b: "#4f86d9", r: "#c23030", R: "#7e1a1a", g: "#e0b04a", G: "#9c6f22", p: "#d9c7a3", v: "#5b6a4a", V: "#3c4831" };
+const sprite = rows => { const c = document.createElement("canvas"); c.width = rows[0].length; c.height = rows.length; const x = c.getContext("2d");
+  rows.forEach((r, j) => [...r].forEach((k, i) => { if (PAL[k]) { x.fillStyle = PAL[k]; x.fillRect(i, j, 1, 1); } })); return c; };
+const flip = s => { const c = document.createElement("canvas"); c.width = s.width; c.height = s.height; const x = c.getContext("2d"); x.scale(-1, 1); x.drawImage(s, -s.width, 0); return c; };
+const HEAD = {
+  down: sprite(["....kkkkkkkk....", "..kkhhhhhhhhkk..", ".khhhhhhhhhhhhk.", "khhhhhhhhhhhhhhk", "khhhhshhhhhshhhk", "khhssshhhssssshk", "khsssssssssssshk", "khseeesssseeeshk", "khseewssssweeshk", "khseeesssseeeshk", "kkssssssssssss" + "kk", ".kssssskksssssk.", "..kkssssssss" + "kk..", "....kkkkkkkk...."]),
+  up: sprite(["....kkkkkkkk....", "..kkhhhhhhhhkk..", ".khhhhhhhhhhhhk.", "khhhhhhhhhhhhhhk", "khhhhhhhhhhhhhhk", "khhhhhhhhhhhhhhk", "khhhhhhhhhhhhhhk", "khhhhhhhhhhhhhhk", "khhhhhhhhhhhhhhk", "khhhhhhhhhhhhhhk", "kkhhhhhhhhhhhhkk", ".khhhkhhhhkhhhk.", "..kkhhhhhhhhkk..", "....kkkkkkkk...."]),
+  right: sprite(["....kkkkkkkk....", "..kkhhhhhhhhkk..", ".khhhhhhhhhhhhk.", "khhhhhhhhhhhhhhk", "khhhhhhhhshhhshk", "khhhhhhhssshsssk", "khhhhhhssssssssk", "khhhhhssseeesssk", "khhhhdsssweesssk", "khhhhsssseeesssk", "kkhhssssssssssk.", ".khhssssssskksk.", "..kkssssssss" + "kk..", "....kkkkkkkk...."]) };
+HEAD.left = flip(HEAD.right);
+const BODY = sprite([".kkkkkkkk.", "knnwbbwnnk", "knnnbbnnnk", "sknnbbnnks", ".knnnnnnk."]);
+const HEART = sprite([".kk.kk.", "krrkrrk", "krwrrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."]);
+const HALF = sprite([".kk.kk.", "krrkkkk", "krwrkkk", "krrrkkk", ".krrkk.", "..krk..", "...k..."]);
+const EMPTY = sprite([".RR.RR.", "RkkRkkR", "RkkkkkR", "RkkkkkR", ".RkkkR.", "..RkR..", "...R..."]);
+const COIN = sprite([".ggg.", "gGgGg", "ggGgg", "gGgGg", ".ggg."]);
+const BUG = [sprite(["w..kk..w", "ww.kk.ww", ".wvvvvw.", "kvrvvrvk", ".vvvvvv.", "k.VVVV.k", "..k..k.."]), sprite(["...kk...", "...kk...", "wwvvvvww", "kvrvvrvk", ".vvvvvv.", "k.VVVV.k", "..k..k.."])];
+const SPIDER = sprite(["k..kkkk..k", ".kkVvvVkk.", "k.vrvvrv.k", ".kvvvvvvk.", "k.kVVVVk.k", "k..k..k..k"]);
+
+// Item icons on a 16×16 grid: [colour, x, y, w, h]
+const O = "#17100d", BL = "#4f86d9", PA = "#e9dcc0", GO = "#e0b04a", RE = "#c23030", GR = "#6d8a4d", SK = "#f0cdb0";
+const ICON = {
+  "classroom-booking": [[O, 1, 2, 14, 12], [PA, 2, 3, 12, 10], ...[0, 1, 2].flatMap(j => [0, 1, 2, 3].map(i => [i === 1 && j === 1 ? BL : "#b9a884", 3 + i * 3, 4 + j * 3, 2, 2]))],
+  posecorrection: [[O, 5, 1, 6, 6], [SK, 6, 2, 4, 4], [O, 7, 7, 2, 7], [BL, 2, 9, 12, 2], [O, 5, 14, 2, 1], [O, 9, 14, 2, 1]],
+  "fall-detection": [[O, 1, 3, 14, 10], ["#22384f", 2, 4, 12, 8], [BL, 3, 6, 4, 1], [BL, 7, 7, 1, 2], [BL, 8, 9, 1, 1], [BL, 9, 10, 4, 1], [RE, 12, 4, 2, 2]],
+  gongspec: [[O, 2, 1, 12, 14], [PA, 3, 2, 10, 12], [BL, 4, 4, 7, 2], [O, 4, 7, 5, 2], [GO, 4, 10, 8, 2]],
+  gongcheck: [[O, 2, 2, 12, 13], [PA, 3, 3, 10, 11], [RE, 3, 3, 10, 3], [GR, 5, 9, 2, 2], [GR, 7, 10, 2, 2], [GR, 9, 8, 2, 2]],
+  taskflow: [[O, 1, 2, 14, 12], ["#7a5b3a", 2, 3, 12, 10], [PA, 3, 4, 3, 4], [GO, 7, 4, 3, 6], [BL, 11, 4, 2, 3]],
+  "torrent-clone": [[O, 5, 1, 6, 8], [GR, 6, 2, 4, 7], [O, 3, 8, 10, 2], [GR, 4, 8, 8, 1], [GR, 6, 10, 4, 2], [PA, 2, 13, 3, 2], [PA, 6, 13, 3, 2], [BL, 10, 13, 3, 2]],
+  "yolo-rps": [[O, 3, 1, 4, 8], [SK, 4, 2, 2, 7], [O, 9, 1, 4, 8], [SK, 10, 2, 2, 7], [O, 3, 8, 10, 7], [SK, 4, 9, 8, 5], [BL, 0, 0, 3, 1], [BL, 0, 0, 1, 3], [BL, 13, 15, 3, 1], [BL, 15, 13, 1, 3]],
+  tripset: [[O, 2, 4, 12, 10], ["#a3683a", 3, 5, 10, 8], [O, 6, 2, 4, 2], [GO, 3, 8, 10, 1], [PA, 5, 6, 3, 2]],
+  "futsal-mate": [[O, 3, 2, 10, 12], [O, 2, 4, 12, 8], ["#fff", 4, 3, 8, 10], ["#fff", 3, 5, 10, 6], [O, 6, 6, 4, 4], [O, 4, 4, 2, 1], [O, 10, 4, 2, 1], [O, 4, 11, 2, 1], [O, 10, 11, 2, 1]],
+  book: [[O, 2, 2, 12, 13], ["#6b2f2f", 3, 3, 10, 10], [PA, 4, 12, 9, 2], [GO, 6, 5, 4, 1], [GO, 6, 7, 4, 1]],
+  cert: [[O, 1, 3, 14, 10], [PA, 2, 4, 12, 8], ["#8a7552", 4, 6, 8, 1], ["#8a7552", 4, 8, 5, 1], [RE, 10, 8, 3, 3], [RE, 10, 11, 1, 3], [RE, 12, 11, 1, 3]],
+  cup: [[O, 3, 1, 10, 8], [GO, 4, 2, 8, 6], [GO, 1, 3, 2, 3], [GO, 13, 3, 2, 3], ["#fff3c4", 5, 3, 1, 3], [GO, 7, 9, 2, 3], [O, 4, 12, 8, 3], [GO, 5, 13, 6, 1]],
+  badge: [[O, 3, 4, 10, 11], ["#fff", 4, 5, 8, 9], [BL, 4, 5, 8, 2], [SK, 6, 8, 3, 3], [O, 5, 12, 6, 1], [BL, 7, 0, 2, 4]] };
+const icon = (x, id, X, Y, s = 1) => (ICON[id] || ICON.book).forEach(([c, a, b, w, h]) => { x.fillStyle = c; x.fillRect(X + a * s, Y + b * s, w * s, h * s); });
+
+// ---- items: what each thing in the portfolio does in the game ----
+const FX = {
+  "classroom-booking": ["여러 칸을 한 번에: 눈물 3갈래", p => p.shots = 3],
+  posecorrection: ["자세가 펴졌습니다: 이동 속도 증가", p => p.speed += 32],
+  "fall-detection": ["넘어져도 버팁니다: 방어막 1회", p => p.shield++],
+  gongspec: ["점수 계산 완료: 공격력 증가", p => p.dmg += .5],
+  gongcheck: ["일정 관리: 연사 속도 증가", p => p.rate *= .85],
+  taskflow: ["할 일 정리: 눈물 속도 증가", p => p.tv += 50],
+  "torrent-clone": ["조각 나눠 받기: 연사 속도 증가", p => p.rate *= .85],
+  "yolo-rps": ["손을 찾아냅니다: 눈물이 적을 살짝 따라갑니다", p => p.homing = true],
+  tripset: ["짐은 가볍게: 이동 속도 증가", p => p.speed += 18],
+  "futsal-mate": ["체력 단련: 최대 체력 증가", p => { p.max += 2; p.hp += 2; }] };
+const heal = ["체력 반 칸 회복", p => p.hp = Math.min(p.max, p.hp + 1)], heart = ["최대 체력 증가", p => { p.max += 2; p.hp += 2; }];
+const fromProject = p => ({ id: p.id, icon: p.id, name: p.title, text: p.summary, sub: `${p.type} · ${p.period}`, note: p.metrics?.[0] ? `${p.metrics[0].label}: ${p.metrics[0].value}` : "", fx: FX[p.id] || heal, link: `${SITE}#/projects/${p.id}`, linkText: "프로젝트 자세히" });
+const feat = projects.filter(p => p.featured).map(fromProject), others = projects.filter(p => !p.featured).map(fromProject);
+const books = [...posts].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8).map(p => ({ id: "log-" + p.id, icon: "book", name: p.title, text: p.summary, sub: String(p.date).slice(0, 10).replaceAll("-", "."), fx: heal, link: `${SITE}#/log/${p.id}`, linkText: "글 읽기" }));
+const hall = [...resume.experience.map(e => ["badge", e]), ...resume.awards.map(e => ["cup", e]), ...resume.certifications.map(e => ["cert", e])].slice(0, 8)
+  .map(([ic, e], i) => ({ id: "h" + i, icon: ic, name: e.title, text: e.sub, sub: e.period || "", fx: ic === "cert" ? heal : heart, link: `${SITE}#/profile`, linkText: "프로필 보기" }));
+
+// ---- rooms ----
+const spots = n => { const row = (k, y) => Array.from({ length: k }, (_, i) => ({ x: CX + (i - (k - 1) / 2) * (k > 3 ? 84 : 104), y })); return n <= 4 ? row(n, CY - 22) : [...row(Math.ceil(n / 2), CY - 52), ...row(Math.floor(n / 2), CY + 58)]; };
+const put = list => { const s = spots(list.length); return list.map((it, i) => ({ ...s[i], it, got: false })); };
+const makeRooms = () => ({
+  "0,0": { name: "시작의 방", kind: "start", peds: [] },
+  "1,0": { name: "보물방", sub: "대표 프로젝트", kind: "gold", peds: put(feat) },
+  "-1,0": { name: "도서관", sub: "Log", kind: "book", peds: put(books) },
+  "0,-1": { name: "버그의 방", sub: "모두 잡으면 문이 열립니다", kind: "fight", peds: [], rocks: [[3, 2], [9, 2], [3, 4], [9, 4]], foes: 8 },
+  "1,-1": { name: "창고", sub: "다른 프로젝트", kind: "store", peds: put(others) },
+  "-1,-1": { name: "명예의 방", sub: "경력 · 수상 · 자격증", kind: "hall", peds: put(hall) },
+  "0,-2": { name: "반복 업무", sub: "강의실 예약 30칸", kind: "boss", peds: [], boss: true } });
+const EDGES = [["0,0", "1,0"], ["0,0", "-1,0"], ["0,0", "0,-1"], ["0,-1", "1,-1"], ["0,-1", "-1,-1"], ["0,-1", "0,-2"]];
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, OPP = { up: "down", down: "up", left: "right", right: "left" };
+const next = (key, d) => { const [x, y] = key.split(",").map(Number), k = `${x + DIRS[d][0]},${y + DIRS[d][1]}`; return EDGES.some(e => e.includes(key) && e.includes(k)) ? k : null; };
+const DOOR = { up: [CX, T - 18], down: [CX, B + 18], left: [L - 18, CY], right: [R + 18, CY] };
+const TONE = { start: ["#6b4a33", "#432b1e"], gold: ["#7a5a2c", "#4c3516"], book: ["#5a3b2c", "#35211a"], fight: ["#5d4636", "#392a20"], store: ["#555047", "#312d28"], hall: ["#4c4a5e", "#2b2a3a"], boss: ["#5c2f2a", "#331715"] };
+
+const bgs = {};
+function background(key) {
+  if (bgs[key]) return bgs[key];
+  const rm = rooms[key], c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  let seed = [...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7); const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const [floor, wall] = TONE[rm.kind];
+  x.fillStyle = wall; x.fillRect(0, 0, W, H);
+  // stone courses on the walls
+  for (let y = 0; y < H; y += 12) for (let i = -1; i < W / 26 + 1; i++) { const X = i * 26 + (y / 12 % 2) * 13; x.fillStyle = `rgba(${r() < .5 ? "0,0,0" : "255,220,180"},${r() * .1})`; x.fillRect(X, y, 25, 11); x.fillStyle = "rgba(0,0,0,.25)"; x.fillRect(X, y + 11, 26, 1); x.fillRect(X + 25, y, 1, 11); }
+  // corners fold inward
+  x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 2; x.beginPath(); [[0, 0, L, T], [W, 0, R, T], [0, H, L, B], [W, H, R, B]].forEach(([a, b, d, e]) => { x.moveTo(a, b); x.lineTo(d, e); }); x.stroke();
+  x.fillStyle = "rgba(0,0,0,.4)"; x.fillRect(L - 5, T - 5, R - L + 10, B - T + 10);
+  x.fillStyle = floor; x.fillRect(L, T, R - L, B - T);
+  for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < .6 ? "0,0,0" : "255,225,180"},${r() * .13})`; const s = 1 + r() * 4 | 0; x.fillRect(L + r() * (R - L - 4) | 0, T + r() * (B - T - 4) | 0, s, s > 2 ? 2 : s); }
+  for (let i = 0; i < 9; i++) { x.fillStyle = "rgba(0,0,0,.28)"; let X = L + 20 + r() * (R - L - 60), Y = T + 20 + r() * (B - T - 40); for (let j = 0; j < 10; j++) { x.fillRect(X | 0, Y | 0, 3, 1); X += r() * 4; Y += (r() - .5) * 4; } }
+  if (rm.kind === "start") {   // controls painted on the floor
+    x.fillStyle = x.strokeStyle = "rgba(25,12,6,.62)"; x.lineWidth = 2; x.font = "bold 11px Galmuri11,monospace"; x.textAlign = "center";
+    const keyBox = (a, b, t) => { x.strokeRect(a - 9, b - 9, 18, 18); x.fillText(t, a, b + 4); };
+    [["W", 150, 128], ["A", 130, 148], ["S", 150, 148], ["D", 170, 148], ["↑", 362, 128], ["←", 342, 148], ["↓", 362, 148], ["→", 382, 148]].forEach(([t, a, b]) => keyBox(a, b, t));
+    x.fillText("이동", 150, 176); x.fillText("눈물", 362, 176);
+  }
+  if (rm.kind === "gold" || rm.kind === "boss" || rm.kind === "hall") { x.strokeStyle = rm.kind === "gold" ? "rgba(224,176,74,.4)" : rm.kind === "boss" ? "rgba(150,30,30,.45)" : "rgba(130,150,220,.35)"; x.lineWidth = 2; x.strokeRect(L + 14, T + 14, R - L - 28, B - T - 28); }
+  return bgs[key] = c;
+}
+
+// ---- state ----
+let rooms, P, key, foes, tears, shots, bits, drops, boss, slide, mode = "title", shake = 0, clock = 0, won = false, focusBack = null;
+const seen = new Set(), keys = new Set(), stick = { l: [0, 0], r: [0, 0] };
+function reset() {
+  rooms = makeRooms(); seen.clear(); Object.keys(bgs).forEach(k => delete bgs[k]); won = false;
+  P = { x: CX, y: CY, r: 8, hp: 6, max: 6, speed: 118, rate: .38, dmg: 1, tv: 210, shots: 1, shield: 0, homing: false, cool: 0, hurt: 0, face: "down", walk: 0, coins: 0, hold: null };
+  enter("0,0");
+}
+function enter(k) {
+  key = k; seen.add(k); tears = []; shots = []; bits = []; drops = rooms[k].drops ||= []; foes = []; boss = null;
+  const rm = rooms[k];
+  if (rm.foes && !rm.clear) for (let i = 0; i < rm.foes; i++) { const a = i / rm.foes * 6.28; foes.push({ x: CX + Math.cos(a) * 130, y: CY - 10 + Math.sin(a) * 66, r: 7, hp: i % 3 === 2 ? 5 : 3, spider: i % 3 === 2, t: rnd(0, 2), vx: 0, vy: 0, hit: 0 }); }
+  if (rm.boss && !rm.clear) boss = { x: CX, y: CY - 40, vx: 46, vy: 32, t: 1.6, wake: 1.2, cells: Array.from({ length: 30 }, (_, i) => ({ i, hp: 2, hit: 0, ox: (i % 6 - 2.5) * 18, oy: (Math.floor(i / 6) - 2) * 14 })) };
+  banner(rm.name, rm.sub || "지하 1층");
+}
+const locked = () => foes.length > 0 || !!boss;
+
+// ---- sound ----
+let ac, sound = true;
+function beep(f, d = .08, type = "square", v = .035, to = f) { if (!sound || !ac) return; const o = ac.createOscillator(), n = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + d); n.gain.setValueAtTime(v, t); n.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(n).connect(ac.destination); o.start(); o.stop(t + d); }
+const tune = notes => notes.forEach((f, i) => setTimeout(() => beep(f, .16, "triangle", .06), i * 95));
+
+// ---- text on top of the canvas ----
+let bt; function banner(a, b) { const e = $("#banner"); e.children[0].textContent = a; e.children[1].textContent = b; e.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => e.classList.remove("on"), 1900); }
+function paper(html, first) { mode = "modal"; keys.clear(); $("#paper").innerHTML = html; $("#modal").classList.add("on"); $("#paper").scrollTop = 0; ($("#paper").querySelector(first || "button"))?.focus({ preventScroll: true }); }
+function close() { $("#modal").classList.remove("on"); mode = "play"; if (P) P.hold = null; document.activeElement?.blur(); }
+function card(it, fresh) {
+  paper(`<div class="card"><canvas width="16" height="16"></canvas><div><span class="q">${esc(it.sub)}</span><h2>${esc(it.name)}</h2></div></div>
+    <p>${esc(it.text)}</p>${it.note ? `<p class="q">${esc(it.note)}</p>` : ""}${fresh ? `<p class="fx">${esc(it.fx[0])}</p>` : ""}
+    <div class="row"><button class="p" data-close>계속하기</button><a class="b" href="${it.link}" target="_blank" rel="noopener">${it.linkText} ↗</a></div>`);
+  icon($("#paper canvas").getContext("2d"), it.icon, 0, 0);
+}
+function pause() { if (mode !== "play") return; const all = Object.values(rooms).flatMap(r => r.peds), got = all.filter(p => p.got);
+  paper(`<h2>일시정지</h2><p>모은 것 ${got.length} / ${all.length}</p><p class="q">${got.map(p => esc(p.it.name)).join(" · ") || "아직 없습니다."}</p>
+  <div class="row"><button class="p" data-close>계속하기</button><button data-new>처음부터</button><a class="b" href="${SITE}">일반 사이트로</a></div>`); }
+function ending() { const all = Object.values(rooms).flatMap(r => r.peds), got = all.filter(p => p.got).length;
+  paper(`<span class="q">엔딩</span><h2>30칸이 1줄이 됐습니다</h2><p>반복 업무를 물리쳤습니다. 모은 것 ${got} / ${all.length}</p><p>${esc(profile.name.ko)}에게 연락하려면 아래에서 고르세요.</p>
+  <div class="row"><a class="b p" href="mailto:${esc(profile.contact.email)}">메일 보내기</a><a class="b" href="${esc(profile.contact.github)}" target="_blank" rel="noopener">GitHub ↗</a><a class="b" href="${SITE}${esc(profile.resumePdf)}">이력서 PDF</a></div>
+  <div class="row"><button data-close>더 둘러보기</button><button data-new>처음부터</button></div>`, "a"); }
+function dead() { tune([330, 262, 196, 131]); paper(`<h2>야근하다 쓰러졌습니다</h2><p>모은 아이템은 그대로 두고 시작의 방에서 일어납니다.</p><div class="row"><button class="p" data-wake>다시 일어나기</button><button data-new>처음부터</button></div>`); }
+$("#modal").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if ("new" in b.dataset) { close(); reset(); } else if ("wake" in b.dataset) { close(); P.hp = P.max; P.hurt = 1.5; P.x = CX; P.y = CY; enter("0,0"); } else close(); });
+
+// ---- input ----
+const MOVE = { KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] }, FIRE = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "KeyM") return toggleSound();
+  if (e.code === "Escape") return mode === "modal" ? (!$("[data-wake]") && close()) : pause();
+  if (mode === "play" && (MOVE[e.code] || FIRE[e.code] || e.code === "Space")) { keys.add(e.code); e.preventDefault(); if ((e.code === "Space") && !e.repeat) use(); }
+  if (mode === "play" && e.code === "KeyE" && !e.repeat) use();
+});
+addEventListener("keyup", e => keys.delete(e.code)); addEventListener("blur", () => { keys.clear(); pause(); });
+for (const [id, k] of [["#sl", "l"], ["#sr", "r"]]) { const el = $(id), dot = el.firstElementChild, mv = e => { const b = el.getBoundingClientRect(); let x = (e.clientX - b.x) / b.width * 2 - 1, y = (e.clientY - b.y) / b.height * 2 - 1; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } stick[k] = m < .22 ? [0, 0] : [x, y]; dot.style.transform = `translate(${x * 34}px,${y * 34}px)`; }, end = () => { stick[k] = [0, 0]; dot.style.transform = ""; };
+  el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); mv(e); }); el.addEventListener("pointermove", e => el.hasPointerCapture(e.pointerId) && mv(e)); el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); }
+function toggleSound() { sound = !sound; $("#snd").textContent = sound ? "소리 켜짐" : "소리 꺼짐"; }
+$("#snd").onclick = e => { toggleSound(); e.currentTarget.blur(); }; $("#pz").onclick = e => { e.currentTarget.blur(); pause(); };
+$("#go").onclick = () => { try { ac = new AudioContext(); } catch {} $("#title").classList.remove("on"); mode = "play"; reset(); tune([196, 262, 311, 392]); };
+const KEY = matchMedia("(pointer:coarse)").matches ? "" : "E  ";
+$("#hint").onclick = () => mode === "play" && use();
+const nearPed = () => rooms[key].peds.find(p => p.got && Math.hypot(p.x - P.x, p.y + 6 - P.y) < 34);
+function use() { const p = nearPed(); if (p) card(p.it, false); else if (won && key === "0,-2" && Math.hypot(CX - P.x, CY - P.y) < 34) ending(); }
+
+// ---- update ----
+const burst = (x, y, c, n = 8, v = 70) => { for (let i = 0; i < n; i++) bits.push({ x, y, vx: rnd(-v, v), vy: rnd(-v, v), t: rnd(.2, .5), c }); };
+function solid(x, y, r) { const rm = rooms[key];
+  for (const p of rm.peds) if (Math.abs(x - p.x) < 11 + r && Math.abs(y - (p.y + 6)) < 7 + r) return p;
+  for (const [i, j] of rm.rocks || []) if (Math.abs(x - (L + 16 + i * 32)) < 14 + r * .8 && Math.abs(y - (T + 16 + j * 32)) < 14 + r * .8) return true; return null; }
+function hurt() { if (P.hurt > 0) return; P.hurt = 1.2; shake = 6; if (P.shield > 0) { P.shield--; banner("방어막", "낙상을 감지해 한 번 막았습니다"); beep(520, .2, "triangle", .06, 260); return; } P.hp--; beep(160, .25, "sawtooth", .06, 60); burst(P.x, P.y, "#c23030", 10); if (P.hp <= 0) dead(); }
+function take(p) { p.got = true; p.it.fx[1](P); P.hold = p.it.icon; tune([392, 494, 587, 784]); burst(p.x, p.y - 8, "#e0b04a", 14); setTimeout(() => mode === "play" && card(p.it, true), calm ? 0 : 420); mode = "play"; }
+function step(dt) {
+  clock += dt; if (shake > 0) shake = Math.max(0, shake - dt * 20);
+  for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= .92; b.vy *= .92; b.t -= dt; } bits = bits.filter(b => b.t > 0);
+  if (slide) { slide.t += dt / (calm ? .01 : .3); if (slide.t >= 1) { slide = null; } return; }
+  if (mode !== "play" || P.hold) return;
+  P.hurt = Math.max(0, P.hurt - dt); P.cool -= dt;
+  // move
+  let [mx, my] = stick.l; for (const k of keys) if (MOVE[k]) { mx += MOVE[k][0]; my += MOVE[k][1]; }
+  const m = Math.hypot(mx, my); if (m > 1) { mx /= m; my /= m; }
+  const open = !locked(), inDoor = (x, y) => open && Object.keys(DIRS).some(d => next(key, d) && (d === "up" ? y < T + 9 && Math.abs(x - CX) < 13 : d === "down" ? y > B - 9 && Math.abs(x - CX) < 13 : d === "left" ? x < L + 9 && Math.abs(y - CY) < 13 : x > R - 9 && Math.abs(y - CY) < 13));
+  const go = (nx, ny) => { if (!inDoor(nx, ny)) { nx = clamp(nx, L + P.r, R - P.r); ny = clamp(ny, T + P.r - 2, B - P.r); } const s = solid(nx, ny, P.r - 2); if (s) { if (s.it && !s.got) take(s); return; } P.x = nx; P.y = ny; };
+  if (m > .05) { P.walk += dt * 9; go(P.x + mx * P.speed * dt, P.y); go(P.x, P.y + my * P.speed * dt); P.face = Math.abs(mx) > Math.abs(my) ? (mx > 0 ? "right" : "left") : (my > 0 ? "down" : "up"); } else P.walk = 0;
+  for (const d in DIRS) { const k = next(key, d); if (!k || !open) continue; const out = d === "up" ? P.y < T - 6 : d === "down" ? P.y > B + 6 : d === "left" ? P.x < L - 6 : P.x > R + 6;
+    if (out) { const from = key; if (d === "up") P.y = B - 12; if (d === "down") P.y = T + 12; if (d === "left") P.x = R - 12; if (d === "right") P.x = L + 12; enter(k); slide = { from, d, t: 0 }; beep(110, .12, "triangle", .06, 70); return; } }
+  // shoot
+  let [fx, fy] = stick.r; for (const k of keys) if (FIRE[k]) { fx = FIRE[k][0]; fy = FIRE[k][1]; }
+  if (Math.hypot(fx, fy) > .3) { P.face = Math.abs(fx) > Math.abs(fy) ? (fx > 0 ? "right" : "left") : (fy > 0 ? "down" : "up");
+    if (P.cool <= 0) { P.cool = P.rate; const [ux, uy] = DIRS[P.face], a = Math.atan2(uy, ux); for (let i = 0; i < P.shots; i++) { const q = a + (i - (P.shots - 1) / 2) * .2; tears.push({ x: P.x + ux * 7, y: P.y - 9 + uy * 5, vx: Math.cos(q) * P.tv + mx * 30, vy: Math.sin(q) * P.tv + my * 30, t: .95 }); } beep(620, .06, "sine", .035, 380); } }
+  // tears
+  for (const t of tears) { t.t -= dt; if (P.homing) { const f = foes.reduce((a, b) => !a || dist(b, t) < dist(a, t) ? b : a, null) || boss; if (f && dist(f, t) < 110) { const a = Math.atan2(f.y - t.y, f.x - t.x); t.vx += Math.cos(a) * 420 * dt; t.vy += Math.sin(a) * 420 * dt; } }
+    t.x += t.vx * dt; t.y += t.vy * dt; if (t.t <= 0 || t.x < L - 4 || t.x > R + 4 || t.y < T - 8 || t.y > B || solid(t.x, t.y + 6, 0) === true) { t.dead = true; burst(t.x, t.y, "#9cc2f5", 4, 40); continue; }
+    for (const f of foes) if (Math.hypot(f.x - t.x, f.y - t.y) < f.r + 5) { t.dead = true; f.hp -= P.dmg; f.hit = .1; f.vx += t.vx * .25; f.vy += t.vy * .25; burst(t.x, t.y, "#9cc2f5", 4, 40); beep(240, .05, "square", .03, 140); break; }
+    if (boss && !t.dead) for (const c of boss.cells) { const [cx, cy] = cellAt(c); if (Math.abs(cx - t.x) < 11 && Math.abs(cy - t.y) < 9) { t.dead = true; c.hp -= P.dmg; c.hit = .1; beep(300, .05, "square", .03, 180); if (c.hp <= 0) { burst(cx, cy, "#e9dcc0", 7); beep(180, .1, "square", .04, 80); } break; } } }
+  tears = tears.filter(t => !t.dead);
+  // bugs
+  for (const f of foes) { f.t -= dt; f.hit -= dt; const a = Math.atan2(P.y - f.y, P.x - f.x);
+    if (f.spider) { if (f.t <= 0) { f.t = rnd(.7, 1.3); const q = a + rnd(-.8, .8); f.vx = Math.cos(q) * 150; f.vy = Math.sin(q) * 150; } f.vx *= 1 - 3 * dt; f.vy *= 1 - 3 * dt; }
+    else { f.vx += (Math.cos(a) * 46 + Math.sin(clock * 5 + f.r + f.hp) * 40 - f.vx) * 2.4 * dt; f.vy += (Math.sin(a) * 46 + Math.cos(clock * 4 + f.x * .05) * 40 - f.vy) * 2.4 * dt; }
+    for (const o of foes) if (o !== f && dist(o, f) < 14) { f.vx += (f.x - o.x) * 6 * dt * 8; f.vy += (f.y - o.y) * 6 * dt * 8; }
+    f.x = clamp(f.x + f.vx * dt, L + 8, R - 8); f.y = clamp(f.y + f.vy * dt, T + 8, B - 8); if (Math.hypot(f.x - P.x, f.y - P.y + 3) < f.r + P.r - 3) hurt();
+    if (f.hp <= 0) { burst(f.x, f.y, "#5b6a4a", 12); beep(140, .15, "sawtooth", .05, 50); drops.push({ x: f.x, y: f.y, k: Math.random() < .3 ? "heart" : "coin" }); } }
+  if (foes.length) { foes = foes.filter(f => f.hp > 0); if (!foes.length) { rooms[key].clear = true; banner("버그 해결", "문이 열렸습니다"); tune([294, 392, 494]); } }
+  // the 30-cell boss
+  if (boss) { boss.cells.forEach(c => c.hit -= dt); boss.cells = boss.cells.filter(c => c.hp > 0); const n = boss.cells.length, k = 1 + (30 - n) / 30 * .9, rows = Math.ceil(n / 6);
+    // the cells that are left close ranks, so the grid really shrinks to one line
+    boss.cells.forEach((c, j) => { const r = Math.floor(j / 6), w = Math.min(6, n - r * 6), q = Math.min(1, dt * 7); c.ox += ((j % 6 - (w - 1) / 2) * 18 - c.ox) * q; c.oy += ((r - (rows - 1) / 2) * 14 - c.oy) * q; });
+    if (!n) { burst(boss.x, boss.y, "#4f86d9", 40, 160); shake = 10; boss = null; shots = []; won = rooms[key].clear = true; banner("30칸 → 1줄", "가운데 줄로 가 보세요"); tune([262, 330, 392, 523, 659, 784]); }
+    else if (boss.wake > 0) boss.wake -= dt;
+    else { boss.x += boss.vx * k * dt; boss.y += boss.vy * k * dt; if (boss.x < L + 58 || boss.x > R - 58) { boss.vx *= -1; boss.x = clamp(boss.x, L + 58, R - 58); } if (boss.y < T + 42 || boss.y > B - 42) { boss.vy *= -1; boss.y = clamp(boss.y, T + 42, B - 42); }
+      boss.t -= dt * k; if (boss.t <= 0) { boss.t = 2.1; boss.n = (boss.n || 0) + 1; const a = Math.atan2(P.y - boss.y, P.x - boss.x), list = boss.n % 2 ? [-.3, 0, .3].map(d => a + d) : Array.from({ length: 8 }, (_, i) => i / 8 * 6.28 + .2); list.forEach(q => shots.push({ x: boss.x, y: boss.y, vx: Math.cos(q) * 92, vy: Math.sin(q) * 92 })); beep(110, .18, "sawtooth", .05, 70); }
+      if (boss.cells.some(c => { const [x, y] = cellAt(c); return Math.abs(x - P.x) < 12 && Math.abs(y - P.y) < 11; })) hurt(); } }
+  for (const s of shots) { s.x += s.vx * dt; s.y += s.vy * dt; if (Math.hypot(s.x - P.x, s.y - P.y + 3) < 9) { s.dead = true; hurt(); } if (s.x < L || s.x > R || s.y < T || s.y > B) s.dead = true; } shots = shots.filter(s => !s.dead);
+  for (const d of drops) if (Math.hypot(d.x - P.x, d.y - P.y) < 14) { if (d.k === "heart") { if (P.hp >= P.max) continue; P.hp = Math.min(P.max, P.hp + 2); beep(440, .12, "triangle", .06, 660); } else { P.coins++; beep(880, .1, "square", .03, 1320); } d.dead = true; }
+  rooms[key].drops = drops = drops.filter(d => !d.dead);
+  const h = $("#hint"), near = nearPed(), end = won && key === "0,-2" && Math.hypot(CX - P.x, CY - P.y) < 34; h.style.display = near || end ? "block" : "none"; if (near || end) h.textContent = end ? `${KEY}결과 보기` : `${KEY}${near.it.name} 다시 보기`;
+}
+const cellAt = c => [boss.x + c.ox + (calm ? 0 : Math.sin(clock * 3 + c.i) * 1.2), boss.y + c.oy];
+
+// ---- draw ----
+function drawRoom(k, live) {
+  const rm = rooms[k]; g.drawImage(background(k), 0, 0); const shut = live && locked();
+  for (const d in DIRS) { const n = next(k, d); if (!n) continue; const [x, y] = DOOR[d], kind = rooms[n].kind === "start" || rooms[n].kind === "fight" ? rm.kind : rooms[n].kind, frame = kind === "gold" ? "#d9a63c" : kind === "boss" ? "#8e1f1f" : kind === "book" ? "#7d4b32" : kind === "hall" ? "#6f7fb8" : "#80705c";
+    g.save(); g.translate(x, y); g.rotate({ up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2 }[d]);
+    g.fillStyle = "#17100d"; g.fillRect(-24, -20, 48, 40); g.fillStyle = frame; g.fillRect(-22, -18, 44, 38); g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(-18, -14, 36, 34); g.fillStyle = "#070403"; g.fillRect(-15, -11, 30, 31);
+    if (shut) { g.fillStyle = "#5a4330"; g.fillRect(-15, -11, 30, 31); g.fillStyle = "#2f2118"; for (let i = -15; i < 15; i += 8) g.fillRect(i, -11, 1, 31); g.fillStyle = "#8b8175"; g.fillRect(-15, 0, 30, 4); }
+    if (kind === "boss") { g.fillStyle = "#e9dcc0"; g.fillRect(-5, -19, 10, 7); g.fillStyle = "#17100d"; g.fillRect(-3, -17, 2, 2); g.fillRect(1, -17, 2, 2); g.fillRect(-2, -13, 4, 1); }
+    g.restore(); }
+  for (const [i, j] of rm.rocks || []) { const x = L + 16 + i * 32, y = T + 16 + j * 32; g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(x - 14, y + 8, 28, 7); g.fillStyle = "#17100d"; g.fillRect(x - 14, y - 11, 28, 23); g.fillRect(x - 11, y - 14, 22, 28); g.fillStyle = "#6f6257"; g.fillRect(x - 12, y - 10, 24, 20); g.fillRect(x - 10, y - 12, 20, 24); g.fillStyle = "#93867a"; g.fillRect(x - 9, y - 10, 12, 5); g.fillStyle = "#4f453d"; g.fillRect(x - 8, y + 6, 18, 4); g.fillRect(x + 6, y - 4, 4, 8); }
+  for (const p of rm.peds) { g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(p.x - 13, p.y + 11, 26, 5); g.fillStyle = "#17100d"; g.fillRect(p.x - 12, p.y, 24, 14); g.fillStyle = "#8d8377"; g.fillRect(p.x - 11, p.y + 1, 22, 5); g.fillStyle = "#645b51"; g.fillRect(p.x - 9, p.y + 6, 18, 7);
+    if (!p.got) { const bob = calm ? 0 : Math.round(Math.sin(clock * 3 + p.x) * 2); g.fillStyle = "rgba(255,225,150,.10)"; g.beginPath(); g.arc(p.x, p.y - 12, 17, 0, 7); g.fill(); icon(g, p.it.icon, p.x - 8, p.y - 19 + bob); } }
+  if (rm.boss && rm.clear) { g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(CX - 52, CY + 7, 104, 5); g.fillStyle = "#17100d"; g.fillRect(CX - 54, CY - 9, 108, 17); g.fillStyle = "#4f86d9"; g.fillRect(CX - 52, CY - 7, 104, 13); g.fillStyle = "#9cc2f5"; g.fillRect(CX - 50, CY - 5, 100, 2); }
+}
+function drawPlayer() { if (P.hurt > 0 && (P.hurt * 14 | 0) % 2 && mode === "play") return; const x = Math.round(P.x), y = Math.round(P.y), bob = P.walk ? Math.round(Math.abs(Math.sin(P.walk)) * 1.5) : 0;
+  g.fillStyle = "rgba(0,0,0,.38)"; g.beginPath(); g.ellipse(x, y + 9, 9, 3, 0, 0, 7); g.fill();
+  g.fillStyle = "#17100d"; const s = P.walk ? Math.round(Math.sin(P.walk) * 2) : 0; g.fillRect(x - 4, y + 4, 3, 5 + Math.max(0, s)); g.fillRect(x + 1, y + 4, 3, 5 + Math.max(0, -s));
+  g.drawImage(BODY, x - 5, y + 1); g.drawImage(HEAD[P.hold ? "down" : P.face], x - 11, y - 18 - bob, 22, 20);
+  if (P.shield > 0) { g.strokeStyle = "rgba(156,194,245,.7)"; g.lineWidth = 1; g.beginPath(); g.arc(x, y - 4, 17, 0, 7); g.stroke(); }
+  if (P.hold) { g.fillStyle = "#f0cdb0"; g.fillRect(x - 10, y - 21, 3, 8); g.fillRect(x + 7, y - 21, 3, 8); icon(g, P.hold, x - 8, y - 38); } }
+const drop = (x, y, a, b, s) => { g.fillStyle = "#17100d"; g.fillRect(x - s, y - s + 1, s * 2, s * 2 - 2); g.fillRect(x - s + 1, y - s, s * 2 - 2, s * 2); g.fillStyle = a; g.fillRect(x - s + 1, y - s + 1, s * 2 - 2, s * 2 - 2); g.fillStyle = b; g.fillRect(x - s + 2, y - s + 2, 2, 2); };
+function draw() {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#0b0706"; g.fillRect(0, 0, W, H); if (!rooms) return;
+  if (slide) { const e = 1 - (1 - slide.t) ** 3, [dx, dy] = DIRS[slide.d]; g.save(); g.translate(Math.round(-dx * W * e), Math.round(-dy * H * e)); drawRoom(slide.from); g.restore(); g.save(); g.translate(Math.round(dx * W * (1 - e)), Math.round(dy * H * (1 - e))); drawRoom(key, true); g.restore(); }
+  else {
+    if (shake && !calm) g.translate(rnd(-shake, shake) / 2, rnd(-shake, shake) / 2);
+    drawRoom(key, true);
+    for (const d of drops) g.drawImage(d.k === "heart" ? HEART : COIN, Math.round(d.x - 5), Math.round(d.y - 5), 11, 11);
+    const list = [{ y: P.y, f: drawPlayer }, ...foes.map(f => ({ y: f.y, f: () => { g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(f.x - 7 | 0, f.y + 8 | 0, 14, 3); g.globalAlpha = f.hit > 0 ? .45 : 1; f.spider ? g.drawImage(SPIDER, Math.round(f.x - 10), Math.round(f.y - 6), 20, 12) : g.drawImage(BUG[(clock * 16 | 0) % 2], Math.round(f.x - 8), Math.round(f.y - 9), 16, 14); g.globalAlpha = 1; } }))];
+    list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+    if (boss) { const last = boss.cells.length < 30; boss.cells.forEach(c => { const [x, y] = cellAt(c).map(Math.round); g.fillStyle = "#17100d"; g.fillRect(x - 10, y - 8, 20, 16); g.fillStyle = c.hit > 0 ? "#fff" : c.hp < 1 ? "#d8a08a" : "#e9dcc0"; g.fillRect(x - 9, y - 7, 18, 14); g.fillStyle = "#a08d68"; g.fillRect(x - 6, y - 3, 11, 1); g.fillRect(x - 6, y + 1, 7, 1); });
+      const ex = clamp((P.x - boss.x) / 40, -2, 2), ey = clamp((P.y - boss.y) / 40, -2, 2); const eo = Math.min(20, 6 + boss.cells.length * 2); [-eo, eo].forEach(o => { g.fillStyle = "#17100d"; g.fillRect(boss.x + o - 9 | 0, boss.y - 12 | 0, 18, 16); g.fillStyle = "#fff"; g.fillRect(boss.x + o - 7 | 0, boss.y - 10 | 0, 14, 12); g.fillStyle = "#c23030"; g.fillRect(boss.x + o - 3 + ex | 0, boss.y - 7 + ey | 0, 6, 6); }); g.fillStyle = "#17100d"; g.fillRect(boss.x - 14 | 0, boss.y + 12 | 0, 28, last ? 7 : 4); }
+    tears.forEach(t => drop(Math.round(t.x), Math.round(t.y), "#79aef2", "#e6f1ff", 4)); shots.forEach(s => drop(Math.round(s.x), Math.round(s.y), "#b52a2a", "#f0a08a", 4));
+    bits.forEach(b => { g.fillStyle = b.c; g.fillRect(b.x | 0, b.y | 0, 2, 2); });
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const v = g.createRadialGradient(CX, CY, 90, CX, CY, 300); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.78)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  // hearts, coins, map, boss bar
+  for (let i = 0; i < P.max / 2; i++) g.drawImage(P.hp >= i * 2 + 2 ? HEART : P.hp === i * 2 + 1 ? HALF : EMPTY, 10 + (i % 8) * 16, 8 + (i / 8 | 0) * 15, 14, 14);
+  g.drawImage(COIN, 11, 40, 10, 10); g.fillStyle = "#d9c7a3"; g.font = "11px Galmuri11,monospace"; g.textAlign = "left"; g.fillText(String(P.coins).padStart(2, "0"), 26, 49);
+  for (const k in rooms) { const [a, b] = k.split(",").map(Number), near = seen.has(k) || Object.keys(DIRS).some(d => seen.has(next(k, d))); if (!near) continue; const X = 474 + a * 16, Y = 38 + b * 12; g.fillStyle = "#000"; g.fillRect(X - 8, Y - 6, 16, 12); g.fillStyle = k === key ? "#fff" : seen.has(k) ? "#a89a85" : "#4b4138"; g.fillRect(X - 7, Y - 5, 14, 10); const c = { gold: "#e0b04a", boss: "#c23030", book: "#7d4b32", hall: "#5f78c8", store: "#5b6a4a" }[rooms[k].kind]; if (c) { g.fillStyle = c; g.fillRect(X - 2, Y - 2, 4, 4); } }
+  if (boss) { const n = boss.cells.length; g.fillStyle = "#17100d"; g.fillRect(CX - 92, 12, 184, 12); g.fillStyle = "#4a1212"; g.fillRect(CX - 90, 14, 180, 8); g.fillStyle = "#c23030"; g.fillRect(CX - 90, 14, 180 * n / 30, 8); g.fillStyle = "#f6e8cc"; g.textAlign = "center"; g.fillText(`${n}칸`, CX, 36); }
+}
+{ const x = $("#face").getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(BODY, 3, 13); x.drawImage(HEAD.down, 0, 0); }
+let last = performance.now(); (function loop(t) { const dt = Math.min(.033, Math.max(0, (t - last) / 1000 || 0)); last = t; step0(dt); draw(); requestAnimationFrame(loop); })(last);
+function step0(dt) { if (rooms && mode !== "title") step(dt); }
+if (["localhost", "127.0.0.1"].includes(location.hostname)) window.__game = { get s() { return { P, key, foes, boss, tears, shots, rooms, mode, won, slide }; }, step: (n, dt = 1 / 60) => { for (let i = 0; i < n; i++) step0(dt); draw(); }, keys };
+})();
+</script>
+</body>
+</html>

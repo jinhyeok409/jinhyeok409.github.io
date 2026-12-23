@@ -13,6 +13,7 @@ assets/css/site.css     Shared styles and the try-it demo styles (page styles li
 assets/js/site.js       Data loading, tech icons, router
 assets/js/demo-*.js     Try-it demos, loaded by a project's "demo" field
 assets/js/figures.js    One small drawing per project (keyed by project id) and project diagrams
+isaac/index.html        Mini game, one self-contained file; reached from the small blue square in the footer
 assets/img/        Profile photo, project covers
 assets/files/      Resume PDF
 data/*.json        All content

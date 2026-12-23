@@ -295,6 +295,10 @@ a.tl-r:hover{background:var(--soft)}a.tl-r:hover .tl-n{color:var(--acc)}
   .rel{grid-template-columns:96px 1fr}.wire>div{padding:12px 10px}.wire b{font-size:15px}
   .ft-l span{margin-left:0;flex-basis:100%}
 }
+/* the hidden way into the mini game: looks like the logo's square */
+.ft-l .egg{display:inline-block;border:0;padding:10px;margin:-10px -10px -10px -4px;vertical-align:middle}
+.ft-l .egg::after{content:"";display:block;width:8px;height:8px;background:var(--acc);transition:transform .2s}
+.ft-l .egg:hover::after,.ft-l .egg:focus-visible::after{transform:rotate(45deg) scale(1.4);background:#79aef2}
 </style>
 </head>
 <body>
@@ -354,7 +358,7 @@ const cover = p => p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="" lo
   : `<div class="tcard"><b class="day">${showDate(p.date).slice(5)}</b></div>`;
 const footer = () => `<div class="wrap"><div class="ft"><p>함께 일하고 싶거나<br>궁금한 점이 있으면 편하게 연락 주세요.</p>
   <div class="ft-m"><a href="mailto:${EMAIL}">${EMAIL}</a><button type="button" id="copy">주소 복사</button></div>
-  <div class="ft-l"><a href="${esc(profile.contact.github)}" target="_blank" rel="noopener">GitHub ↗</a><a href="${profile.resumePdf}">이력서 PDF ↓</a><span>${esc(profile.name.ko)} ${esc(profile.name.en)}</span></div></div></div>`;
+  <div class="ft-l"><a href="${esc(profile.contact.github)}" target="_blank" rel="noopener">GitHub ↗</a><a href="${profile.resumePdf}">이력서 PDF ↓</a><span>${esc(profile.name.ko)} ${esc(profile.name.en)}<a class="egg" href="isaac/" aria-label="미니게임" title="?"></a></span></div></div></div>`;
 
 const views = {
   profile() {
