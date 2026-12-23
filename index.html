@@ -27,8 +27,6 @@
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--ink)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font:700 14px var(--mono);letter-spacing:.04em}
-.logo i{display:inline-block;width:9px;height:9px;background:var(--acc);margin-left:4px}
 nav.main{display:flex;gap:clamp(14px,3vw,36px);font-weight:600;font-size:15px}
 nav.main a{display:flex;gap:6px;align-items:baseline;padding:4px 0;border-bottom:2px solid transparent}
 nav.main a span{font:11px var(--mono);color:var(--gray)}
@@ -158,7 +156,6 @@ details.tile[open]{overflow:visible;z-index:3}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hcta{margin-left:clamp(14px,2.4vw,32px);background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:8px 14px}
 .hcta:hover{background:var(--ink)}
-header .right{display:flex;align-items:center}
 .ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-size:16px;padding:14px 22px}
 .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
@@ -295,14 +292,14 @@ a.tl-r:hover{background:var(--soft)}a.tl-r:hover .tl-n{color:var(--acc)}
   .rel{grid-template-columns:96px 1fr}.wire>div{padding:12px 10px}.wire b{font-size:15px}
   .ft-l span{margin-left:0;flex-basis:100%}
 }
-/* the hidden way into the mini game: looks like the logo's square */
+/* the hidden way into the mini game: looks like a plain blue square */
 .ft-l .egg{display:inline-block;border:0;padding:10px;margin:-10px -10px -10px -4px;vertical-align:middle}
 .ft-l .egg::after{content:"";display:block;width:8px;height:8px;background:var(--acc);transition:transform .2s}
 .ft-l .egg:hover::after,.ft-l .egg:focus-visible::after{transform:rotate(45deg) scale(1.4);background:#79aef2}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#/">JH.KIM<i></i></a><div class="right"><nav class="main" id="nav"></nav><a class="hcta" href="mailto:kjh122764@naver.com">연락하기</a></div></div></header>
+<header><div class="wrap"><nav class="main" id="nav"></nav><a class="hcta" href="mailto:kjh122764@naver.com">연락하기</a></div></header>
 <main class="wrap" id="app"></main>
 <footer id="foot"></footer>
 <script type="module">
